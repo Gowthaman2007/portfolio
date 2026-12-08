@@ -16,7 +16,7 @@
       if (page !== target) page.scrollTop = 0;
     });
     target.classList.add("is-current");
-    buttons.forEach(button => button.classList.toggle("is-active", button.dataset.action === name || (name === "home" && button.dataset.action === "home")));
+    buttons.forEach(button => button.classList.toggle("is-active", button.dataset.action === name || (name === "skills" && button.dataset.action === "ai")));
   }
   buttons.forEach(button => {
     button.addEventListener("click", () => {
@@ -26,7 +26,7 @@
       } else if (action === "code") {
         window.open("https://github.com/Gowthaman2007", "_blank", "noopener,noreferrer");
       } else {
-        announce(action === "ai" ? "AI Lab — coming soon." : action === "profile" ? "About Gowthaman — coming soon." : "Resume — coming soon.");
+        announce(action === "profile" ? "About Gowthaman — coming soon." : "Resume — coming soon.");
       }
     });
   });
