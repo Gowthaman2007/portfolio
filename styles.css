@@ -10,7 +10,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}
 .intro-note{margin:0;text-align:right;font-size:clamp(9px,.95vw,12px);line-height:1.22;font-weight:300;color:rgba(255,255,255,.82);max-width:380px}
 .portrait-wrap{position:absolute;z-index:1;left:50%;top:12%;height:91%;width:min(46vw,610px);transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .portrait-halo{position:absolute;width:78%;height:78%;bottom:3%;border-radius:50%;background:radial-gradient(ellipse,rgba(238,240,239,.34),rgba(168,173,172,0) 68%)}
-.portrait{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:grayscale(1);opacity:.98}
+.portrait{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:none;opacity:1}
 .floating-arrow{position:absolute;z-index:3;left:67.5%;top:39%;width:clamp(46px,5.8vw,64px);aspect-ratio:1;border:1px solid rgba(255,255,255,.45);border-radius:50%;display:grid;place-items:center;transition:background .25s,transform .25s}
 .floating-arrow:hover{background:rgba(255,255,255,.16);transform:rotate(45deg)}
 .floating-arrow svg{width:62%;fill:none;stroke:rgba(255,255,255,.72);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
