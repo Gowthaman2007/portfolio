@@ -146,3 +146,26 @@ body{overflow:hidden;background:#fff}
 .contact-footer a{color:#555}
 @media(max-width:700px){.works-inner{padding:24px 6% 0}.works-topline{font-size:9px}.works-topline p{max-width:48%;font-size:8px}.works-hero{font-size:clamp(32px,8vw,46px);margin:7vh 0 5vh}.works-page .work-art{height:clamp(125px,19vh,170px);border-radius:13px}.works-page .work-caption{font-size:10px}.works-contact{margin-top:6vh;padding-top:24px;min-height:180px}.works-contact h3{font-size:30px}.contact-circle{right:5%;top:23%;width:76px;font-size:8px}.contact-footer{flex-wrap:wrap;font-size:8px;margin-top:35px}}
 @media(max-width:430px){.works-hero{font-size:31px}.works-page .work-art{height:125px}.works-page .work-caption{font-size:9px}.works-page .project-grid{gap:15px 10px}.contact-footer{gap:9px;flex-direction:column}}
+
+
+/* Final polish: consistent page navigation, real brand marks and mobile layout */
+#portfolio>.dock{position:absolute!important;left:50%;bottom:max(22px,4.5vh)!important;z-index:50!important;transform:translateX(-50%);max-width:calc(100vw - 20px)}
+#portfolio>.toast{z-index:60}
+.page-view{overscroll-behavior:contain;scrollbar-width:thin}
+.skills-inner{padding-bottom:110px}
+.skill-icons img{display:block;width:34px;height:34px;object-fit:contain;filter:none!important}
+.skill-icons{display:flex;align-items:center;gap:14px;min-height:42px;margin-bottom:18px}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.profile-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid #bdbdbd;background:transparent;color:#171717;border-radius:999px;padding:11px 17px;font-size:11px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.profile-action.primary,.profile-action:hover{background:#171717;color:#fff;border-color:#171717}
+.resume-inner{padding-bottom:115px}
+.resume-contact,.profile-action{margin-top:12px}
+@media(max-width:700px){
+ #portfolio>.dock{bottom:14px!important;gap:3px;padding:5px 6px;height:40px}
+ #portfolio>.dock .dock-button{width:27px;height:27px}
+ .skills-inner{padding-bottom:95px}
+ .skill-icons img{width:29px;height:29px}
+ .profile-actions{gap:7px}
+ .profile-action{padding:10px 13px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.page-view{transition:none!important}}
