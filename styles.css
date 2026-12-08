@@ -94,3 +94,17 @@ body{overflow:hidden;background:#fff}
  .work-art{height:130px}
  .work-caption{font-size:10px}
 }
+
+/* Page 3 — Skills */
+.skills-page{background:#090909;color:#f7f7f7}.skills-inner{max-width:1360px;margin:0 auto;padding:5.5vh 6.5% 3vh}
+.skills-header{text-align:center;margin:0 auto 5vh}.skills-eyebrow{font-size:9px;letter-spacing:.2em;color:#888;margin:0 0 18px}
+.skills-header h2{font-size:clamp(42px,5.8vw,76px);font-weight:400;letter-spacing:-.055em;line-height:1.02;margin:0}.skills-subtitle{font-size:11px;color:#888;margin:14px 0 0}
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.skill-card{background:#202020;border:1px solid #292929;border-radius:15px;padding:18px 17px;min-width:0;display:flex;flex-direction:column;min-height:145px}
+.skill-card h3{font-size:12px;font-weight:500;margin:13px 0 6px;letter-spacing:-.02em}.skill-card p{font-size:9px;line-height:1.5;color:#a5a5a5;margin:0}
+.skill-icons{display:flex;gap:8px;flex-wrap:wrap}.skill-icons b{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#151515;font-size:9px}
+.skill-icons .orange{color:#ff7047}.skill-icons .yellow{color:#f5d64b}.skill-icons .blue{color:#55b9ee}.skill-icons .cyan{color:#51d8d0}.skill-icons .green{color:#67d18c}.skill-icons .violet{color:#b69aff}.skill-icons .red{color:#ff6666}.skill-icons .gray{color:#ccc}
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.skill-tags span{font-size:8px;color:#c9c9c9;background:#151515;border:1px solid #303030;padding:5px 8px;border-radius:30px}
+.skills-footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:#777;font-size:8px;letter-spacing:.13em}.skills-footer a{color:#eee;font-size:10px;letter-spacing:0}
+@media(max-width:760px){.skills-inner{padding:28px 5% 24px}.skills-header{margin-bottom:25px}.skills-header h2{font-size:42px}.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.skill-card{padding:13px 12px;min-height:135px;border-radius:12px}.skill-card p{font-size:8px}.skill-card h3{font-size:11px}.skill-icons b{width:27px;height:27px}.skill-tags span{font-size:7px;padding:4px 6px}}
+@media(max-width:420px){.skills-header h2{font-size:36px}.skills-subtitle{font-size:9px}.skill-card{min-height:145px;padding:11px 10px}.skill-icons{gap:5px}.skill-icons b{width:24px;height:24px;font-size:8px}.skill-card p{font-size:7.5px}}
