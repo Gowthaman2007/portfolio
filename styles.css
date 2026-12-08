@@ -169,3 +169,136 @@ body{overflow:hidden;background:#fff}
  .profile-action{padding:10px 13px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.page-view{transition:none!important}}
+
+
+/* UI/UX refinement — larger type, more breathing room, stronger project hierarchy */
+:root{--stage:#a8adac;--ink:#111;--muted:#777;--accent:#4d5ee8}
+html{scroll-behavior:smooth}
+.page-view{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.works-inner{max-width:1540px;padding:5vh 8% 5vh}
+.works-topline a{font-size:12px}
+.works-topline p{font-size:11px;max-width:390px}
+.works-hero{font-size:clamp(46px,6.2vw,88px);line-height:.98;margin:9vh 0 8vh;letter-spacing:-.07em}
+.works-page .project-grid{gap:4vh 2.5%;align-items:start}
+.works-page .work-art{height:clamp(210px,27vw,360px);border-radius:22px;padding:7%}
+.works-page .work-art strong{font-size:clamp(42px,5.5vw,78px)}
+.works-page .work-caption{font-size:clamp(14px,1.25vw,17px);padding-top:14px}
+.work-card{min-width:0}
+.project-description{font-size:13px;line-height:1.65;color:#696969;margin:12px 0 10px;max-width:55ch}
+.project-tags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.project-tags span{font-size:10px;border:1px solid #ddd;border-radius:30px;padding:7px 11px;color:#555}
+.project-link{display:inline-flex;align-items:center;gap:8px;margin-top:6px;border-bottom:1px solid #aaa;padding:7px 0;font-size:12px;font-weight:500;transition:gap .2s,border-color .2s}
+.project-link:hover{gap:14px;border-color:#111}
+.art-pulse{background:radial-gradient(circle at 78% 18%,#3e496f,#111528 48%,#080a12);color:#fff;position:relative;overflow:hidden}
+.art-pulse strong{position:relative;z-index:2}.pulse-line{position:absolute;left:-5%;right:-5%;bottom:18%;height:2px;background:linear-gradient(90deg,transparent,#71e3cf,#6c8cff,transparent);box-shadow:0 0 22px #7aabff;transform:rotate(-9deg)}
+.art-campus{background:linear-gradient(135deg,#f0e8ff,#c9d8ff 52%,#e7f7f1);color:#20233b;position:relative;overflow:hidden}
+.campus-orbit{position:absolute;right:12%;bottom:12%;width:75px;height:75px;border:1px solid rgba(40,50,100,.25);border-radius:50%;display:grid;place-items:center;font-size:36px;color:#535fc1}
+.works-contact{margin-top:10vh;padding-top:5vh;min-height:250px}
+.works-contact h3{font-size:clamp(40px,5vw,68px)}
+.contact-kicker{font-size:10px}
+.contact-footer{font-size:11px;padding:20px 0 28px}
+.contact-circle{width:clamp(90px,10vw,130px);font-size:11px}
+.skills-inner{max-width:1500px;padding:7vh 8% 8vh}
+.skills-header{margin-bottom:6vh}
+.skills-eyebrow{font-size:11px}
+.skills-header h2{font-size:clamp(54px,7vw,96px)}
+.skills-subtitle{font-size:14px;margin-top:20px}
+.skills-grid{gap:18px}
+.skill-card{padding:26px 24px;min-height:225px;border-radius:20px}
+.skill-icons{gap:13px;min-height:50px;margin-bottom:22px}
+.skill-icons img{width:42px;height:42px}
+.skill-card h3{font-size:17px;margin:12px 0 10px}
+.skill-card p{font-size:12px;line-height:1.65}
+.skill-tags{gap:7px;margin-top:16px}
+.skill-tags span{font-size:10px;padding:7px 10px}
+.skills-footer{font-size:10px;margin-top:30px}
+.skills-footer a{font-size:13px}
+.info-inner{max-width:1450px;padding:11vh 9% 10vh}
+.info-eyebrow{font-size:11px;margin-bottom:28px}
+.info-inner h2{font-size:clamp(76px,9vw,132px);margin-bottom:8vh}
+.info-columns{gap:14%;padding-top:36px}
+.info-lead{font-size:clamp(26px,3vw,42px);max-width:650px}
+.info-detail h3,.resume-grid h3{font-size:11px}
+.info-detail p{font-size:15px;line-height:1.8;margin-bottom:28px}
+.info-bottom{font-size:11px;margin-top:8vh;padding-top:22px}
+.profile-actions,.profile-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.profile-links a,.profile-links button{appearance:none;border:1px solid #aaa;background:transparent;color:#171717;border-radius:999px;padding:13px 18px;font-size:12px;text-decoration:none;cursor:pointer;transition:all .2s}
+.profile-links a:hover,.profile-links button:hover{background:#111;color:white;border-color:#111}
+.resume-grid{gap:48px;padding-top:34px}
+.resume-grid h3{margin-bottom:18px}
+.resume-item{padding:18px 0}
+.resume-item b{font-size:16px}
+.resume-item p{font-size:13px;line-height:1.7}
+.resume-contact{font-size:13px;padding:13px 20px}
+.profile-action{font-size:12px;padding:13px 19px}
+.dock{height:50px;padding:7px 9px;gap:7px;border-radius:17px}
+.dock-button{width:36px;height:36px}
+.dock-button svg{width:18px;height:18px}
+.avatar-button{font-size:11px}
+@media(max-width:900px){
+ .works-inner{padding:4vh 6%}
+ .works-hero{font-size:clamp(42px,7vw,66px)}
+ .works-page .work-art{height:clamp(180px,29vw,260px)}
+ .skills-inner{padding:5vh 6% 100px}
+ .skill-card{padding:20px;min-height:195px}
+ .skill-icons img{width:36px;height:36px}
+ .info-inner{padding:8vh 7% 100px}
+}
+@media(max-width:700px){
+ .works-inner{padding:26px 6% 110px}
+ .works-hero{font-size:clamp(39px,9vw,54px);margin:7vh 0 6vh}
+ .works-page .project-grid{gap:28px 12px}
+ .works-page .work-art{height:clamp(150px,35vw,220px);border-radius:15px}
+ .works-page .work-art strong{font-size:clamp(28px,7vw,46px)}
+ .works-page .work-caption{font-size:11px}
+ .project-description{font-size:11px}
+ .project-tags span{font-size:8px;padding:5px 8px}
+ .project-link{font-size:10px}
+ .works-contact{margin-top:7vh;min-height:205px}
+ .works-contact h3{font-size:36px}
+ .skills-inner{padding:35px 5% 100px}
+ .skills-header h2{font-size:clamp(43px,9vw,58px)}
+ .skills-subtitle{font-size:11px}
+ .skills-grid{gap:11px}
+ .skill-card{padding:17px 14px;min-height:185px;border-radius:15px}
+ .skill-icons img{width:31px;height:31px}
+ .skill-card h3{font-size:13px}
+ .skill-card p{font-size:10px}
+ .skill-tags span{font-size:8px}
+ .info-inner{padding:7vh 6% 105px}
+ .info-inner h2{font-size:clamp(54px,12vw,76px);margin-bottom:38px}
+ .info-columns{padding-top:23px}
+ .info-lead{font-size:25px}
+ .info-detail p{font-size:13px}
+ .info-bottom{font-size:8px}
+ .profile-links{gap:8px}
+ .profile-links a,.profile-links button{font-size:10px;padding:11px 13px}
+ .resume-grid{gap:22px}
+ .resume-item b{font-size:14px}
+ .resume-item p{font-size:11px}
+ #portfolio>.dock{height:44px;gap:4px;padding:6px 7px}
+ #portfolio>.dock .dock-button{width:31px;height:31px}
+}
+@media(max-width:420px){
+ .works-page .project-grid{grid-template-columns:1fr}
+ .works-page .work-art{height:210px}
+ .works-page .work-caption{font-size:13px}
+ .project-description{font-size:12px}
+ .skills-grid{grid-template-columns:1fr}
+ .skill-card{min-height:unset;padding:18px}
+ .skill-card p{font-size:11px}
+ .skill-icons img{width:34px;height:34px}
+ .skills-footer{font-size:8px}
+ .contact-footer{font-size:9px}
+}
+@media print{
+ body{overflow:visible!important}
+ #portfolio{height:auto!important;overflow:visible!important}
+ #portfolio>.dock{display:none!important}
+ .page-view{display:none!important;position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;overflow:visible!important}
+ #resume{display:block!important;height:auto!important;background:#fff!important;color:#111!important}
+ #resume .info-inner{padding:20px!important}
+ #resume .info-inner h2,#resume .resume-grid h3,#resume .resume-item b{color:#111!important}
+ #resume .resume-item p{color:#444!important}
+ #resume .profile-action{display:none!important}
+}
