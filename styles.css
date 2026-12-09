@@ -625,3 +625,69 @@ h1,h2,h3,.hero-title,.works-hero,.editorial-inner h2,.contact-inner h2,.skills-h
  .home-stage .portrait-wrap::before,.home-stage .portrait-wrap::after{animation:none!important}
  .home-stage .hero-title{animation:none!important}
 }
+
+/* Scroll-led portfolio home inspired by the supplied motion reference */
+html{scroll-behavior:smooth}
+.home-stage{height:100svh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.home-stage::-webkit-scrollbar{display:none}
+.home-stage>.stage-frame{position:sticky;top:4px;height:calc(100svh - 12px);margin-bottom:calc(-100svh + 12px);z-index:9}
+.home-stage>.top-copy,.home-stage>.portrait-wrap,.home-stage>.floating-arrow,.home-stage>.hero-marquee{position:absolute}
+.home-stage>.portrait-wrap{position:fixed;top:8vh;left:50%;height:88vh;width:min(45vw,620px);z-index:1;pointer-events:none;transform:translateX(-50%);transition:filter .3s}
+.home-stage>.portrait-wrap .portrait{filter:drop-shadow(0 25px 40px rgba(0,0,0,.2));transform-origin:50% 90%}
+.home-stage>.hero-marquee{position:sticky;top:68vh;left:0;bottom:auto;height:0;z-index:2;overflow:visible;pointer-events:none}
+.home-stage>.hero-marquee .hero-title{font-size:clamp(76px,13vw,190px)}
+.home-stage>.top-copy{position:sticky;top:4.5%;margin-bottom:-30px}
+.home-stage>.floating-arrow{position:absolute}
+.home-scroll-sections{position:relative;z-index:4;margin-top:100svh;background:#08090c;color:#f4f4f5}
+.scroll-panel{position:relative;min-height:100svh;padding:clamp(36px,7vw,100px) clamp(22px,8vw,120px);overflow:hidden}
+.scroll-panel-top{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:18px;font-size:10px;letter-spacing:.17em;color:#9da0aa}
+.about-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:8vw;align-items:end;padding:12vh 0 9vh}
+.scroll-panel h2{font:600 clamp(64px,10vw,150px)/.84 var(--display-font);letter-spacing:-.09em;margin:0}
+.scroll-panel h2 em{font-style:normal;color:#9ea9ff}
+.about-copy p{font-size:clamp(16px,1.5vw,21px);line-height:1.65;color:#b6b8c1;margin:0 0 28px}
+.about-copy a,.text-cta{font-size:10px;letter-spacing:.16em;border-bottom:1px solid #858b9e;padding-bottom:10px;display:inline-flex;gap:20px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.18);padding-top:24px;gap:20px}
+.about-stats div{display:flex;flex-direction:column;gap:8px}.about-stats strong{font:600 clamp(30px,4vw,54px) var(--display-font)}.about-stats span{font-size:9px;letter-spacing:.16em;color:#9295a0}
+.scroll-projects{background:#101116}
+.scroll-projects>h2,.scroll-skills>h2{font-size:clamp(56px,8vw,116px);margin:8vh 0 55px}
+.scroll-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scroll-project{min-height:270px;border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;isolation:isolate;background-size:cover;background-position:center;transition:transform .5s var(--page-ease),filter .5s}
+.scroll-project:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.08))}
+.scroll-project:hover{transform:translateY(-7px) scale(1.012);filter:saturate(1.2)}
+.scroll-project>span{font-size:9px;letter-spacing:.17em;color:#d1d4e1}.scroll-project h3{font:600 clamp(30px,4vw,54px) var(--display-font);letter-spacing:-.06em;margin:12px 0 5px}.scroll-project small{font-size:12px;color:#e0e1e6}
+.scroll-ffk{background-image:url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85")}
+.scroll-sea{background-image:url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85")}
+.scroll-ai{background-image:url("https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85")}
+.scroll-trip{background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85")}
+.scroll-projects .text-cta,.scroll-skills .text-cta{margin-top:38px}
+.scroll-skills{background:#dfe3f0;color:#11131b}.scroll-skills .scroll-panel-top{border-color:rgba(0,0,0,.2);color:#555c70}
+.scroll-skills h2 em{color:#6878d9}
+.skill-cloud{display:flex;flex-wrap:wrap;gap:12px;max-width:1000px;margin-top:55px}
+.skill-cloud span{border:1px solid rgba(0,0,0,.24);border-radius:100px;padding:14px 20px;font-size:clamp(13px,1.2vw,17px);transition:background .25s,color .25s,transform .25s}
+.skill-cloud span:hover{background:#171925;color:white;transform:translateY(-4px)}
+.scroll-contact{background:radial-gradient(ellipse at 75% 30%,#28294a,#08090c 65%);min-height:95svh}
+.contact-overline{font-size:10px;letter-spacing:.2em;color:#aeb5ff;margin:12vh 0 28px}
+.scroll-contact h2{font-size:clamp(90px,17vw,240px)}
+.contact-pill{display:inline-flex;align-items:center;gap:32px;margin-top:55px;padding:18px 24px;border-radius:100px;background:#b4baff;color:#111;font-size:10px;letter-spacing:.15em;transition:transform .3s}
+.contact-pill:hover{transform:scale(1.05)}
+.scroll-footer{position:absolute;bottom:35px;left:clamp(22px,8vw,120px);right:clamp(22px,8vw,120px);display:flex;gap:28px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;font-size:9px;letter-spacing:.15em;color:#b6b7c1}
+.scroll-footer span{margin-right:auto}
+.home-scroll-sections [data-reveal]{opacity:0;transform:translateY(42px);transition:opacity .8s,transform .8s var(--page-ease)}
+.home-scroll-sections [data-reveal].revealed{opacity:1;transform:translateY(0)}
+@media(max-width:760px){
+ .home-stage>.portrait-wrap{width:84vw;height:74vh;top:16vh}
+ .home-stage>.hero-marquee{top:68vh}
+ .home-stage>.hero-marquee .hero-title{font-size:clamp(58px,14vw,100px)}
+ .scroll-panel{padding:34px 22px 80px;min-height:unset}
+ .about-layout{grid-template-columns:1fr;gap:30px;padding:9vh 0 7vh}
+ .scroll-panel h2{font-size:clamp(58px,12vw,90px)}
+ .scroll-projects>h2,.scroll-skills>h2{margin:7vh 0 34px}
+ .scroll-project-grid{grid-template-columns:1fr}
+ .scroll-project{min-height:230px}
+ .about-stats{grid-template-columns:1fr 1fr}
+ .about-stats div:last-child{grid-column:1/-1}
+ .scroll-contact{min-height:90svh}
+ .scroll-contact h2{font-size:clamp(82px,18vw,140px)}
+ .scroll-footer{left:22px;right:22px;gap:14px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.scroll-project,.skill-cloud span,.contact-pill{transition:none}.home-scroll-sections [data-reveal]{opacity:1;transform:none}}
