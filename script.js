@@ -11,7 +11,9 @@
         page.scrollTo({top: 0, behavior: "instant"});
       }
     });
-    target.classList.add("is-current");
+    target.classList.remove("page-enter");
+    void target.offsetWidth;
+    target.classList.add("is-current", "page-enter");
     dockButtons.forEach(button => {
       const activeName = name === "skills" ? "ai" : name;
       button.classList.toggle("is-active", button.dataset.action === activeName);
