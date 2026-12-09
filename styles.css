@@ -302,3 +302,48 @@ html{scroll-behavior:smooth}
  #resume .resume-item p{color:#444!important}
  #resume .profile-action{display:none!important}
 }
+
+
+/* Motion system: editorial entrance, floating portrait, reveal-on-scroll, and tactile cards */
+:root{--motion-ease:cubic-bezier(.2,.75,.25,1)}
+@keyframes riseIn{from{opacity:0;transform:translate3d(0,34px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes portraitFloat{0%,100%{transform:translate3d(-50%,0,0)}50%{transform:translate3d(-50%,-13px,0)}}
+@keyframes haloPulse{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes arrowDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px)}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 0 rgba(104,213,255,0)}50%{box-shadow:0 0 34px rgba(104,213,255,.16)}}
+.home-stage .top-copy{animation:riseIn .8s .12s both var(--motion-ease)}
+.home-stage .hero-title{animation:riseIn 1s .3s both var(--motion-ease)}
+.home-stage .portrait-wrap{animation:portraitFloat 6s ease-in-out 1.2s infinite}
+.home-stage .portrait-halo{animation:haloPulse 5s ease-in-out infinite}
+.home-stage .floating-arrow svg{animation:arrowDrift 2.8s ease-in-out infinite}
+.home-stage .dock{animation:riseIn .75s .75s both var(--motion-ease)}
+.home-stage .portrait{transition:filter .5s ease,transform .7s var(--motion-ease)}
+.home-stage:hover .portrait{filter:drop-shadow(0 18px 25px rgba(0,0,0,.12))}
+.page-view.is-current .works-hero,.page-view.is-current .skills-header,.page-view.is-current .info-inner>h2{animation:riseIn .75s both var(--motion-ease)}
+.work-card,.skill-card,.resume-item{transition:transform .4s var(--motion-ease),box-shadow .4s var(--motion-ease),border-color .3s ease}
+.work-card:hover{transform:translateY(-7px)}
+.work-card .work-art{transition:transform .65s var(--motion-ease),filter .45s ease}
+.work-card:hover .work-art{transform:scale(.985);filter:saturate(1.12)}
+.work-card .work-art strong{transition:letter-spacing .45s var(--motion-ease),transform .45s var(--motion-ease)}
+.work-card:hover .work-art strong{letter-spacing:-.055em;transform:translateX(5px)}
+.skill-card:hover{transform:translateY(-6px);box-shadow:0 18px 45px rgba(0,0,0,.12)}
+.skill-icons img{transition:transform .35s var(--motion-ease),filter .35s ease}
+.skill-card:hover .skill-icons img{transform:translateY(-5px) rotate(-4deg)}
+.skill-card:hover .skill-icons img:nth-child(even){transform:translateY(-5px) rotate(4deg)}
+.dock-button{transition:transform .25s var(--motion-ease),background .25s,color .25s,box-shadow .25s}
+.dock-button:active{transform:scale(.88)}
+.dock-button.is-active{box-shadow:0 0 0 3px rgba(255,255,255,.13)}
+.floating-arrow{animation:softGlow 4s ease-in-out infinite}
+.reveal-on-scroll{opacity:0;transform:translateY(28px);transition:opacity .7s var(--motion-ease),transform .7s var(--motion-ease)}
+.reveal-on-scroll.is-revealed{opacity:1;transform:translateY(0)}
+.project-grid .work-card:nth-child(2),.skills-grid .skill-card:nth-child(2){transition-delay:.07s}
+.project-grid .work-card:nth-child(3),.skills-grid .skill-card:nth-child(3){transition-delay:.14s}
+.project-grid .work-card:nth-child(4),.skills-grid .skill-card:nth-child(4){transition-delay:.21s}
+.project-grid .work-card:nth-child(5),.skills-grid .skill-card:nth-child(5){transition-delay:.28s}
+.project-grid .work-card:nth-child(6),.skills-grid .skill-card:nth-child(6){transition-delay:.35s}
+@media(hover:none){.work-card:hover{transform:none}.skill-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .home-stage .top-copy,.home-stage .hero-title,.home-stage .portrait-wrap,.home-stage .dock{animation:none!important}
+ .home-stage .portrait-halo,.home-stage .floating-arrow svg,.floating-arrow{animation:none!important}
+ .reveal-on-scroll{opacity:1;transform:none;transition:none}
+}
