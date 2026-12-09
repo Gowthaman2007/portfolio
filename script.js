@@ -59,3 +59,28 @@
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal?.open)showPage("home");});
  showPage("home");
 })();
+
+// 3D pointer parallax for the hero portrait; touch devices keep the gentle idle motion.
+(() => {
+ const stage=document.querySelector(".home-stage");
+ const wrap=stage?.querySelector(".portrait-wrap");
+ if(!stage||!wrap) return;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced) return;
+ let raf=0;
+ stage.addEventListener("pointermove",event=>{
+   if(event.pointerType!=="mouse"&&event.pointerType!=="pen") return;
+   const r=stage.getBoundingClientRect();
+   const nx=(event.clientX-r.left)/r.width-.5;
+   const ny=(event.clientY-r.top)/r.height-.5;
+   cancelAnimationFrame(raf);
+   raf=requestAnimationFrame(()=>{
+     wrap.style.setProperty("--portrait-tilt-x",(nx*9).toFixed(2)+"deg");
+     wrap.style.setProperty("--portrait-tilt-y",(-ny*7).toFixed(2)+"deg");
+   });
+ });
+ stage.addEventListener("pointerleave",()=>{
+   wrap.style.setProperty("--portrait-tilt-x","0deg");
+   wrap.style.setProperty("--portrait-tilt-y","0deg");
+ });
+})();
