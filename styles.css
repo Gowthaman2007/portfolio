@@ -522,3 +522,10 @@ h1,h2,h3,.hero-title,.works-hero,.editorial-inner h2,.contact-inner h2,.skills-h
 .reveal-on-scroll.is-revealed{opacity:1;transform:translateY(0) scale(1)}
 @media(max-width:760px){.portrait-wrap{width:min(94vw,560px);height:85%;top:8%}.hero-marquee{bottom:23%}.hero-title{font-size:clamp(55px,14.2vw,112px)}.journey-stats{gap:8px}.journey-stats div{padding:14px 10px}.journey-stats strong{font-size:27px}.journey-stats span{font-size:7px;letter-spacing:.1em}.story-step{padding-bottom:46px}.story-side{border-left:0;padding-left:0}.modal-art{height:150px}}
 @media(prefers-reduced-motion:reduce){.portrait,.portrait-halo,.hero-title,.top-copy,.story-step,.page-view.page-enter{animation:none!important;transition:none!important}.story-step{opacity:1;transform:none}}
+
+/* Real portfolio imagery: uploaded project visuals, not generic stock photos */
+.art-ffk{background-image:linear-gradient(90deg,rgba(4,5,12,.52),rgba(4,5,12,.12)),url("./assets/ffk-wars-project.webp")!important;background-position:center 38%!important}
+.art-safesea{background-image:linear-gradient(90deg,rgba(3,18,28,.62),rgba(3,18,28,.12)),url("./assets/safesea-project.webp")!important;background-position:center 42%!important}
+.art-urimai{background-image:linear-gradient(90deg,rgba(8,9,20,.66),rgba(8,9,20,.12)),url("./assets/urimaiyalar-concept.webp")!important;background-position:center!important}
+.work-art{background-size:cover!important}
+@media(max-width:760px){.portrait-wrap{width:min(98vw,560px);height:83%;top:9%}.hero-title{font-size:clamp(54px,13.8vw,105px)}}
