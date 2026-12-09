@@ -529,3 +529,57 @@ h1,h2,h3,.hero-title,.works-hero,.editorial-inner h2,.contact-inner h2,.skills-h
 .art-urimai{background-image:linear-gradient(90deg,rgba(8,9,20,.66),rgba(8,9,20,.12)),url("./assets/urimaiyalar-concept.webp")!important;background-position:center!important}
 .work-art{background-size:cover!important}
 @media(max-width:760px){.portrait-wrap{width:min(98vw,560px);height:83%;top:9%}.hero-title{font-size:clamp(54px,13.8vw,105px)}}
+
+
+/* Home hero visibility + reliable continuous marquee */
+.home-stage .portrait-wrap{
+  left:63% !important;
+  top:5% !important;
+  width:min(48vw,680px) !important;
+  height:94% !important;
+  z-index:3 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.home-stage .portrait{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center bottom !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.home-stage .portrait-halo{z-index:0;pointer-events:none}
+.home-stage .hero-marquee{
+  z-index:2 !important;
+  bottom:18% !important;
+  overflow:hidden !important;
+  width:100%;
+}
+.home-stage .hero-title{
+  position:relative !important;
+  left:auto !important;
+  bottom:auto !important;
+  display:flex !important;
+  width:max-content !important;
+  max-width:none !important;
+  white-space:nowrap !important;
+  transform:none !important;
+  animation:homeTicker 28s linear infinite !important;
+  will-change:transform;
+}
+.home-stage .hero-title span{display:block;flex:0 0 auto;white-space:nowrap}
+@keyframes homeTicker{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+.home-stage .hero-marquee:hover .hero-title{animation-play-state:paused}
+@media(max-width:760px){
+  .home-stage .portrait-wrap{left:59% !important;width:min(78vw,520px) !important;height:82% !important;top:9% !important}
+  .home-stage .hero-marquee{bottom:22% !important}
+  .home-stage .hero-title{font-size:clamp(58px,14vw,116px) !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-stage .hero-title{animation:none !important}
+}
