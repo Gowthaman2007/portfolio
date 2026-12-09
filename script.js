@@ -31,5 +31,25 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") showPage("home");
   });
+
+  // Subtle reveal animations as each section scrolls into view.
+  const revealTargets = document.querySelectorAll(
+    ".work-card, .skill-card, .works-contact, .info-columns, .resume-grid, .info-bottom"
+  );
+  revealTargets.forEach(element => element.classList.add("reveal-on-scroll"));
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12, rootMargin: "0px 0px -35px 0px"});
+    revealTargets.forEach(element => revealObserver.observe(element));
+  } else {
+    revealTargets.forEach(element => element.classList.add("is-revealed"));
+  }
+
   showPage("home");
 })();
