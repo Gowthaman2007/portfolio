@@ -446,7 +446,7 @@ h1,h2,h3,.hero-title,.works-hero,.editorial-inner h2,.contact-inner h2,.skills-h
 .hero-marquee{position:absolute;z-index:2;left:0;right:0;bottom:18%;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .hero-title{position:relative;left:auto;bottom:auto;transform:none;width:max-content;display:flex;white-space:nowrap;max-width:none;font-size:clamp(80px,13.8vw,205px);line-height:.88;letter-spacing:-.085em;font-family:var(--display-font);font-weight:500;animation:headline-run 24s linear infinite}
 .hero-title span{display:block;flex:none;padding-right:.2em}
-@keyframes headline-run{from{transform:translateX(-4%)}to{transform:translateX(-54%)}}
+@keyframes headline-run{from{transform:translateX(-4%)}to{transform:translateX(-50%)}}
 .hero-marquee:hover .hero-title{animation-play-state:paused}
 .floating-arrow{animation:arrow-float 3s ease-in-out infinite}
 @keyframes arrow-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
