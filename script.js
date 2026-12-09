@@ -53,5 +53,30 @@
     revealTargets.forEach(element => element.classList.add("is-revealed"));
   }
 
+  const modal=document.getElementById("project-modal");
+  if(modal){
+    const close=modal.querySelector(".modal-close");
+    const closeModal=()=>{if(modal.open)modal.close()};
+    close?.addEventListener("click",closeModal);
+    modal.addEventListener("click",event=>{if(event.target===modal)closeModal()});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.open)closeModal()});
+    document.querySelectorAll(".work-card").forEach(card=>{
+      card.addEventListener("click",event=>{
+        if(event.target.closest(".project-link"))event.preventDefault();
+        else event.preventDefault();
+        const title=card.querySelector(".work-caption span:last-child")?.textContent||"Project";
+        const description=card.querySelector(".project-description")?.textContent||"Explore this project.";
+        const tags=[...card.querySelectorAll(".project-tags span")].map(x=>x.textContent);
+        document.getElementById("modal-title").textContent=title;
+        modal.querySelector(".modal-description").textContent=description;
+        modal.querySelector(".modal-tags").replaceChildren(...tags.map(tag=>{const el=document.createElement("span");el.textContent=tag;return el}));
+        const link=modal.querySelector(".modal-link");
+        const original=card.getAttribute("href");
+        link.href=original||"mailto:gowthaman.v28@gmail.com";
+        link.textContent=original?.startsWith("http")?"Open project ↗":"Contact me about this project ↗";
+        modal.showModal();
+      });
+    });
+  }
   showPage("home");
 })();
