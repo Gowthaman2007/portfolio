@@ -57,7 +57,15 @@
  }
  revealTimeline();
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal?.open)showPage("home");});
- showPage("home");
+   const homeScroll=document.querySelector(".home-stage");
+  if(homeScroll){
+    const revealEls=homeScroll.querySelectorAll(".scroll-panel-top,.about-layout,.about-stats,.scroll-panel h2,.scroll-project,.skill-cloud span,.contact-pill");
+    revealEls.forEach(el=>el.setAttribute("data-reveal",""));
+    if("IntersectionObserver" in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("revealed");revealObserver.unobserve(entry.target)}}),{root:homeScroll,threshold:.12});revealEls.forEach(el=>revealObserver.observe(el));}
+    else revealEls.forEach(el=>el.classList.add("revealed"));
+    homeScroll.addEventListener("scroll",()=>{const y=homeScroll.scrollTop;const portrait=homeScroll.querySelector(".portrait-wrap");if(portrait){portrait.style.opacity=String(Math.max(.12,1-y/850));portrait.style.setProperty("--scroll-depth",Math.min(y/1000,1));}}, {passive:true});
+  }
+showPage("home");
 })();
 
 // 3D pointer parallax for the hero portrait; touch devices keep the gentle idle motion.
