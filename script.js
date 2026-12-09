@@ -65,6 +65,19 @@
     else revealEls.forEach(el=>el.classList.add("revealed"));
     homeScroll.addEventListener("scroll",()=>{const y=homeScroll.scrollTop;const portrait=homeScroll.querySelector(".portrait-wrap");if(portrait){portrait.style.opacity=String(Math.max(.12,1-y/850));portrait.style.setProperty("--scroll-depth",Math.min(y/1000,1));}}, {passive:true});
   }
+  const heroPortrait=document.querySelector(".home-stage .portrait-wrap");
+  if(heroPortrait&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const stage=document.querySelector(".home-stage");
+    stage?.addEventListener("pointermove",event=>{
+      if(event.pointerType!=="mouse")return;
+      const r=stage.getBoundingClientRect();
+      const x=(event.clientX-r.left)/r.width-.5;
+      const y=(event.clientY-r.top)/r.height-.5;
+      heroPortrait.style.setProperty("--portrait-tilt-x",(x*8).toFixed(2)+"deg");
+      heroPortrait.style.setProperty("--portrait-tilt-y",(-y*6).toFixed(2)+"deg");
+    });
+    stage?.addEventListener("pointerleave",()=>{heroPortrait.style.setProperty("--portrait-tilt-x","0deg");heroPortrait.style.setProperty("--portrait-tilt-y","0deg")});
+  }
 showPage("home");
 })();
 
