@@ -1,6 +1,6 @@
 (() => {
   const dockButtons = [...document.querySelectorAll(".dock-button[data-action]")];
-  const pageNames = new Set(["home", "works", "skills", "profile", "resume"]);
+  const pageNames = new Set(["home", "works", "skills", "profile", "resume", "journey", "approach", "contact"]);
   function showPage(name) {
     if (!pageNames.has(name)) return;
     const target = document.querySelector('[data-page="' + name + '"]');
