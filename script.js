@@ -1,82 +1,61 @@
 (() => {
-  const dockButtons = [...document.querySelectorAll(".dock-button[data-action]")];
-  const pageNames = new Set(["home", "works", "skills", "profile", "resume", "journey", "approach", "contact"]);
-  function showPage(name) {
-    if (!pageNames.has(name)) return;
-    const target = document.querySelector('[data-page="' + name + '"]');
-    if (!target) return;
-    document.querySelectorAll(".page-view").forEach(page => {
-      if (page !== target) {
-        page.classList.remove("is-current", "is-leaving");
-        page.scrollTo({top: 0, behavior: "instant"});
-      }
-    });
-    target.classList.remove("page-enter");
-    void target.offsetWidth;
-    target.classList.add("is-current", "page-enter");
-    dockButtons.forEach(button => {
-      const activeName = name === "skills" ? "ai" : name;
-      button.classList.toggle("is-active", button.dataset.action === activeName);
-      button.setAttribute("aria-current", button.dataset.action === activeName ? "page" : "false");
-    });
-  }
-  dockButtons.forEach(button => button.addEventListener("click", () => {
-    const action = button.dataset.action;
-    showPage(action === "ai" ? "skills" : action);
-  }));
-  document.querySelectorAll("[data-go-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.goPage)));
-  document.getElementById("explore-more")?.addEventListener("click", () => showPage("profile"));
-  document.querySelector(".floating-arrow")?.addEventListener("click", event => {
-    event.preventDefault();
-    window.location.href = "mailto:gowthaman.v28@gmail.com";
+ const buttons=[...document.querySelectorAll(".dock-button[data-action]")];
+ const names=new Set(["home","works","skills","profile","resume","journey","approach","contact"]);
+ function showPage(name){
+  if(!names.has(name))return;
+  const target=document.querySelector('[data-page="'+name+'"]');if(!target)return;
+  document.querySelectorAll(".page-view").forEach(p=>{if(p!==target){p.classList.remove("is-current","is-leaving","page-enter");p.scrollTo({top:0,behavior:"instant"});}});
+  target.classList.remove("page-enter");void target.offsetWidth;target.classList.add("is-current","page-enter");
+  buttons.forEach(b=>{const key=name==="skills"?"ai":name;b.classList.toggle("is-active",b.dataset.action===key);b.setAttribute("aria-current",b.dataset.action===key?"page":"false");});
+  target.scrollTo({top:0,behavior:"instant"});
+  if(name==="journey")revealTimeline();
+ }
+ buttons.forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.action==="ai"?"skills":b.dataset.action)));
+ document.querySelectorAll("[data-go-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goPage)));
+ document.getElementById("explore-more")?.addEventListener("click",()=>showPage("profile"));
+ document.querySelector(".floating-arrow")?.addEventListener("click",e=>{e.preventDefault();window.location.href="mailto:gowthaman.v28@gmail.com";});
+ const modal=document.getElementById("project-modal");
+ if(modal){
+  const close=()=>{if(modal.open)modal.close();};
+  modal.querySelector(".modal-close")?.addEventListener("click",close);
+  modal.addEventListener("click",e=>{if(e.target===modal)close();});
+  document.querySelectorAll(".work-card").forEach(card=>{
+   card.addEventListener("click",e=>{
+    if(e.target.closest("a")&&e.target.closest("a")!==card&& !e.target.closest(".work-caption"))return;
+    e.preventDefault();
+    const caption=card.querySelector(".work-caption span:last-child");
+    const title=caption?.textContent?.trim()||"Project";
+    const desc=card.querySelector(".project-description")?.textContent?.trim()||"A project in my learning and building journey.";
+    const tags=[...card.querySelectorAll(".project-tags span")].map(t=>t.textContent.trim());
+    const art=card.querySelector(".work-art");
+    const modalArt=modal.querySelector(".modal-art");
+    modalArt.replaceChildren();
+    if(art){const clone=art.cloneNode(true);clone.removeAttribute("aria-hidden");modalArt.append(clone);}
+    modal.querySelector("#modal-title").textContent=title;
+    modal.querySelector(".modal-description").textContent=desc;
+    modal.querySelector(".modal-tags").replaceChildren(...tags.map(t=>{const s=document.createElement("span");s.textContent=t;return s;}));
+    const link=modal.querySelector(".modal-link");
+    const href=card.getAttribute("href");
+    link.href=href||"mailto:gowthaman.v28@gmail.com";
+    link.textContent=href?.startsWith("http")?"Open project ↗":"Ask me about this project ↗";
+    if(!modal.open)modal.showModal();
+   });
   });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") showPage("home");
-  });
-
-  // Subtle reveal animations as each section scrolls into view.
-  const revealTargets = document.querySelectorAll(
-    ".work-card, .skill-card, .works-contact, .info-columns, .resume-grid, .info-bottom"
-  );
-  revealTargets.forEach(element => element.classList.add("reveal-on-scroll"));
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-revealed");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, {threshold: 0.12, rootMargin: "0px 0px -35px 0px"});
-    revealTargets.forEach(element => revealObserver.observe(element));
-  } else {
-    revealTargets.forEach(element => element.classList.add("is-revealed"));
-  }
-
-  const modal=document.getElementById("project-modal");
-  if(modal){
-    const close=modal.querySelector(".modal-close");
-    const closeModal=()=>{if(modal.open)modal.close()};
-    close?.addEventListener("click",closeModal);
-    modal.addEventListener("click",event=>{if(event.target===modal)closeModal()});
-    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.open)closeModal()});
-    document.querySelectorAll(".work-card").forEach(card=>{
-      card.addEventListener("click",event=>{
-        if(event.target.closest(".project-link"))event.preventDefault();
-        else event.preventDefault();
-        const title=card.querySelector(".work-caption span:last-child")?.textContent||"Project";
-        const description=card.querySelector(".project-description")?.textContent||"Explore this project.";
-        const tags=[...card.querySelectorAll(".project-tags span")].map(x=>x.textContent);
-        document.getElementById("modal-title").textContent=title;
-        modal.querySelector(".modal-description").textContent=description;
-        modal.querySelector(".modal-tags").replaceChildren(...tags.map(tag=>{const el=document.createElement("span");el.textContent=tag;return el}));
-        const link=modal.querySelector(".modal-link");
-        const original=card.getAttribute("href");
-        link.href=original||"mailto:gowthaman.v28@gmail.com";
-        link.textContent=original?.startsWith("http")?"Open project ↗":"Contact me about this project ↗";
-        modal.showModal();
-      });
-    });
-  }
-  showPage("home");
+ }
+ const revealTargets=document.querySelectorAll(".work-card,.skill-card,.works-contact,.info-columns,.resume-grid,.info-bottom,.approach-grid article");
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if("IntersectionObserver"in window&&!reduce){
+  const obs=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-revealed");obs.unobserve(entry.target);}}),{threshold:.1,rootMargin:"0px 0px -30px 0px"});
+  revealTargets.forEach(el=>{el.classList.add("reveal-on-scroll");obs.observe(el);});
+ }else revealTargets.forEach(el=>el.classList.add("is-revealed"));
+ function revealTimeline(){
+  const steps=[...document.querySelectorAll(".story-step")];
+  if(reduce){steps.forEach(s=>s.classList.add("is-visible"));return;}
+  if(!("IntersectionObserver"in window)){steps.forEach(s=>s.classList.add("is-visible"));return;}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{root:document.querySelector(".journey-page"),threshold:.15});
+  steps.forEach(s=>observer.observe(s));
+ }
+ revealTimeline();
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal?.open)showPage("home");});
+ showPage("home");
 })();
