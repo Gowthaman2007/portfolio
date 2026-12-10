@@ -1885,3 +1885,57 @@ body{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){
  .works-page .project-grid,.works-page .project-orbit-portrait img{animation:none!important}
 }
+
+
+/* Premium 3D circular technology medallions */
+.arsenal-orbit-logo{
+  width:52px;height:52px;margin:-26px;border-radius:50%;
+  border:1px solid rgba(113,224,255,.9);
+  background:
+    radial-gradient(circle at 30% 23%,rgba(255,255,255,.32),transparent 29%),
+    radial-gradient(circle at 50% 45%,#1e4774 0%,#10284b 48%,#050d20 78%);
+  box-shadow:
+    0 0 0 3px rgba(24,164,255,.10),
+    0 0 20px rgba(0,218,255,.38),
+    0 8px 15px rgba(0,0,0,.62),
+    inset 0 2px 4px rgba(255,255,255,.34),
+    inset 0 -7px 12px rgba(0,0,0,.62);
+  transform-style:preserve-3d;
+  backdrop-filter:blur(8px);
+}
+.arsenal-orbit-logo::before{
+  content:"";position:absolute;inset:4px;border-radius:50%;
+  border:1px solid rgba(194,243,255,.26);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.18);
+  pointer-events:none;
+}
+.arsenal-orbit-logo::after{
+  content:"";position:absolute;left:12%;top:9%;width:34%;height:19%;
+  border-radius:50%;background:rgba(255,255,255,.28);
+  filter:blur(3px);transform:rotate(-32deg);pointer-events:none;
+}
+.arsenal-orbit-logo img{
+  position:relative;z-index:1;width:28px;height:28px;object-fit:contain;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));
+}
+.arsenal-tech{
+  background:linear-gradient(150deg,#142e55,#09152d 58%,#050b19);
+  border-color:rgba(105,190,255,.58);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 18px rgba(0,0,0,.42);
+}
+.arsenal-tech img{
+  width:46px;height:46px;padding:9px;border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 22%,rgba(255,255,255,.3),transparent 30%),
+    radial-gradient(circle at 50% 55%,#234c79 0%,#102647 62%,#071326 100%);
+  border:1px solid rgba(128,213,255,.7);
+  box-shadow:0 0 0 3px rgba(0,191,255,.08),0 5px 10px rgba(0,0,0,.55),
+    inset 0 2px 3px rgba(255,255,255,.28),inset 0 -5px 8px rgba(0,0,0,.5);
+  filter:drop-shadow(0 0 5px rgba(0,205,255,.22));
+}
+.arsenal-tech:hover img{transform:translateY(-2px) scale(1.06);box-shadow:0 0 18px rgba(0,220,255,.5),inset 0 2px 3px rgba(255,255,255,.3)}
+@media(max-width:650px){
+  .arsenal-orbit-logo{width:40px;height:40px;margin:-20px}
+  .arsenal-orbit-logo img{width:22px;height:22px}
+  .arsenal-tech img{width:38px;height:38px;padding:7px}
+}
