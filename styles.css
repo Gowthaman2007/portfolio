@@ -1799,16 +1799,18 @@ body{overflow:hidden!important}
 .arsenal-person.orbit-paused .arsenal-orbit,.arsenal-person.orbit-paused .arsenal-orbit-logo img{animation-play-state:paused}
 @media(max-width:650px){.arsenal-orbit-toggle{right:10px;top:10px}}
 
-/* Custom cyan-violet cursor with a smooth trailing particle chain */
+/* Neon split-tone arrow cursor with blue/red particle trails */
 @media (hover:hover) and (pointer:fine){
  html,body{cursor:none}
  a,button,[role="button"],input,textarea,select{cursor:none}
- .theme-cursor,.theme-cursor-trail{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;transform:translate3d(-100px,-100px,0);will-change:transform;mix-blend-mode:screen}
- .theme-cursor{width:16px;height:16px;border:1.5px solid #7ceeff;border-radius:50%;background:#35dfff26;box-shadow:0 0 12px #00dfffaa,0 0 26px #805dff66;transition:width .18s,height .18s,border-color .18s,background .18s}
- .theme-cursor:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#d9fbff;box-shadow:0 0 8px #fff}
- .theme-cursor.is-hover{width:27px;height:27px;border-color:#c58cff;background:#a45cff35}
- .theme-cursor-trail{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#e9fcff 0%,#31dfff 38%,#8d5cff 72%,transparent 100%);box-shadow:0 0 12px #22dfff99;opacity:.7}
+ .theme-cursor,.theme-cursor-trail{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;transform:translate3d(-100px,-100px,0);will-change:transform}
+ .theme-cursor{width:25px;height:34px;clip-path:polygon(0 0,0 100%,31% 73%,51% 100%,67% 92%,48% 64%,91% 64%);background:linear-gradient(135deg,#63eaff 0%,#168bff 42%,#080d18 43%,#080d18 56%,#ff304f 57%,#ff7180 100%);filter:drop-shadow(0 0 5px #22bfff) drop-shadow(0 0 10px #ff304f);transition:filter .18s,transform .08s}
+ .theme-cursor.is-hover{filter:drop-shadow(0 0 8px #43d9ff) drop-shadow(0 0 15px #ff304f) brightness(1.3)}
+ .theme-cursor-trail{width:8px;height:8px;border-radius:50%;opacity:.76;mix-blend-mode:screen}
+ .theme-cursor-trail.trail-blue{background:radial-gradient(circle,#e8fcff 0%,#31dfff 34%,#087cff 68%,transparent 100%);box-shadow:0 0 12px #22bfff}
+ .theme-cursor-trail.trail-red{background:radial-gradient(circle,#fff0f2 0%,#ff526d 36%,#c20c35 70%,transparent 100%);box-shadow:0 0 12px #ff304f}
 }
+@media(prefers-reduced-motion:reduce){.theme-cursor,.theme-cursor-trail{display:none!important}html,body,a,button,[role="button"],input,textarea,select{cursor:auto!important}}
 .arsenal-orbit-toggle{display:grid;place-items:center;line-height:1;touch-action:manipulation;pointer-events:auto;cursor:pointer}
 .arsenal-person.orbit-paused .arsenal-orbit,.arsenal-person.orbit-paused .arsenal-orbit-logo img{animation-play-state:paused}
 
