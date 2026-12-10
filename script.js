@@ -291,6 +291,24 @@
     }
   }
 
+  // Move the portrait down the timeline in sync with Journey-page scrolling.
+  const journeyWalker = journeyPage?.querySelector(".journey-walker");
+  const journeyTimeline = journeyPage?.querySelector(".story-timeline");
+  if (journeyWalker && journeyTimeline) {
+    const updateJourneyWalker = () => {
+      const timelineHeight = journeyTimeline.offsetHeight;
+      const visibleCenter = journeyPage.clientHeight * 0.48;
+      const timelineTop = journeyTimeline.getBoundingClientRect().top - journeyPage.getBoundingClientRect().top;
+      const progress = Math.max(0, Math.min(1, (visibleCenter - timelineTop) / Math.max(1, timelineHeight)));
+      const travel = Math.max(0, timelineHeight - journeyWalker.offsetHeight);
+      journeyWalker.style.transform = "translate3d(0," + (progress * travel).toFixed(1) + "px,0)";
+    };
+    journeyPage.addEventListener("scroll", updateJourneyWalker, { passive: true });
+    window.addEventListener("resize", updateJourneyWalker, { passive: true });
+    document.querySelector('.dock-button[data-action="journey"]')?.addEventListener("click", () => requestAnimationFrame(updateJourneyWalker));
+    updateJourneyWalker();
+  }
+
 
   showPage("home");
 })();
