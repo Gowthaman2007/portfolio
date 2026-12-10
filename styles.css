@@ -2155,3 +2155,32 @@ body{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){
  .about-page .about-portrait-card,.about-page .about-intro-card,.about-page .about-education-card,.about-page .about-info-card,.about-page .about-do-card,.about-page .about-beyond-card{position:relative!important;top:auto;animation:none!important;transition:none!important;transform:none!important;filter:none!important}
 }
+\n
+/* Scroll stack: the next card rises over the previous while leaving its top edge visible */
+.about-page .about-portrait-card,
+.about-page .about-intro-card,
+.about-page .about-education-card,
+.about-page .about-info-card,
+.about-page .about-do-card,
+.about-page .about-beyond-card{
+  top:var(--stack-top,76px)!important;
+  margin-bottom:54px!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.32),0 -1px 0 rgba(141,195,255,.16) inset;
+}
+.about-page .about-word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(9px);
+  filter:blur(3px);
+}
+.about-page .about-card-typing .about-word{
+  animation:aboutWordType .34s cubic-bezier(.2,.75,.25,1) forwards;
+  animation-delay:var(--word-delay,0ms);
+}
+@keyframes aboutWordType{
+  0%{opacity:0;transform:translateY(9px);filter:blur(3px)}
+  100%{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .about-page .about-word{opacity:1;transform:none;filter:none;animation:none!important}
+}
