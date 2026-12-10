@@ -1798,3 +1798,16 @@ body{overflow:hidden!important}
 .arsenal-orbit-toggle{position:absolute;z-index:6;right:4px;top:6px;width:30px;height:30px;border-radius:50%;border:1px solid #6bdcff88;background:#07172be8;color:#bfeeff;font-size:12px;cursor:pointer;box-shadow:0 0 12px #00cfff33}
 .arsenal-person.orbit-paused .arsenal-orbit,.arsenal-person.orbit-paused .arsenal-orbit-logo img{animation-play-state:paused}
 @media(max-width:650px){.arsenal-orbit-toggle{right:10px;top:10px}}
+
+/* Custom cyan-violet cursor with a smooth trailing particle chain */
+@media (hover:hover) and (pointer:fine){
+ html,body{cursor:none}
+ a,button,[role="button"],input,textarea,select{cursor:none}
+ .theme-cursor,.theme-cursor-trail{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;transform:translate3d(-100px,-100px,0);will-change:transform;mix-blend-mode:screen}
+ .theme-cursor{width:16px;height:16px;border:1.5px solid #7ceeff;border-radius:50%;background:#35dfff26;box-shadow:0 0 12px #00dfffaa,0 0 26px #805dff66;transition:width .18s,height .18s,border-color .18s,background .18s}
+ .theme-cursor:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#d9fbff;box-shadow:0 0 8px #fff}
+ .theme-cursor.is-hover{width:27px;height:27px;border-color:#c58cff;background:#a45cff35}
+ .theme-cursor-trail{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#e9fcff 0%,#31dfff 38%,#8d5cff 72%,transparent 100%);box-shadow:0 0 12px #22dfff99;opacity:.7}
+}
+.arsenal-orbit-toggle{display:grid;place-items:center;line-height:1;touch-action:manipulation;pointer-events:auto;cursor:pointer}
+.arsenal-person.orbit-paused .arsenal-orbit,.arsenal-person.orbit-paused .arsenal-orbit-logo img{animation-play-state:paused}
