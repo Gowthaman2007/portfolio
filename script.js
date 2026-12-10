@@ -94,5 +94,32 @@
     projectCards.forEach(card => card.classList.add("project-visible"));
   }
 
-  showPage("home");
+  // Interactive skills arsenal: category selection swaps the skill list.
+  const arsenalSets = {
+    programming: { title: "Programming", rows: [["python","Python","Building with"],["java","Java","Building with"],["javascript","JavaScript","Building with"],["cplusplus","C / C++","Exploring"]] },
+    web: { title: "Web Development", rows: [["html5","HTML & CSS","Building with"],["react","React","Building with"],["vite","Vite","Building with"],["tailwindcss","Tailwind CSS","Building with"],["nodejs","Node.js","Building with"],["express","Express","Exploring"]] },
+    ai: { title: "AI / ML", rows: [["python","Python","Building with"],["pytorch","NLP / ML workflows","Exploring"],["python","XLM-RoBERTa","Project experience"],["python","AI Agents & RAG","Project exploration"]] },
+    database: { title: "Database", rows: [["mongodb","MongoDB","Building with"],["mysql","MySQL","Building with"],["postgresql","PostgreSQL","Building with"]] },
+    tools: { title: "Tools & Platforms", rows: [["git","Git & GitHub","Building with"],["vscode","VS Code","Daily tool"],["postman","Postman","API testing"],["vercel","Vercel","Deployment"],["render","Render","Deployment"],["jest","Jest","Exploring"]] },
+    core: { title: "Core Skills", rows: [["javascript","Problem solving","Practising"],["python","REST APIs","Project experience"],["mysql","Database design","Practising"],["git","Debugging & collaboration","Practising"]] }
+  };
+  const arsenalIcons = {
+    python:"python",java:"java",javascript:"javascript",cplusplus:"cplusplus",html5:"html5",react:"react",vite:"vite",tailwindcss:"tailwindcss",nodejs:"nodejs",express:"express",pytorch:"pytorch",mongodb:"mongodb",mysql:"mysql",postgresql:"postgresql",git:"git",vscode:"vscode",postman:"postman",vercel:"vercel",render:"render",jest:"jest"
+  };
+  const arsenalPanel = document.getElementById("arsenal-skills");
+  const arsenalTitle = document.getElementById("arsenal-panel-title");
+  document.querySelectorAll("[data-skill-filter]").forEach(button => button.addEventListener("click", () => {
+    const set = arsenalSets[button.dataset.skillFilter];
+    if (!set || !arsenalPanel) return;
+    document.querySelectorAll("[data-skill-filter]").forEach(item => item.classList.toggle("is-selected", item === button));
+    arsenalTitle.textContent = set.title;
+    arsenalPanel.replaceChildren(...set.rows.map(([icon,name,status],index) => {
+      const row=document.createElement("div"); row.className="arsenal-skill-row"; row.style.animationDelay=(index*.055)+"s";
+      const img=document.createElement("img"); img.src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/"+(arsenalIcons[icon]||"python")+"/"+(icon==="html5"?"html5-original.svg":icon+"-original.svg"); img.alt="";
+      const label=document.createElement("b"); label.textContent=name;
+      const state=document.createElement("span"); state.textContent=status;
+      row.append(img,label,state); return row;
+    }));
+  }));
+\n  showPage("home");
 })();
