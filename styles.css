@@ -1183,3 +1183,59 @@ nav.controller-dock{
  nav.controller-dock{width:100vw!important;height:165px!important}
  .controller-dock .controller-key{width:24px!important;height:24px!important;min-width:24px!important;font-size:11px!important}
 }
+
+
+/* Genuine DualSense controller image with invisible, precisely placed click targets */
+nav.real-dualsense-dock{
+ position:fixed!important;z-index:100!important;left:50%!important;right:auto!important;
+ top:auto!important;bottom:3px!important;transform:translateX(-50%)!important;
+ display:block!important;width:min(470px,88vw)!important;height:340px!important;
+ padding:0!important;margin:0!important;overflow:visible!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.real-dualsense-dock .dualsense-photo{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;object-fit:contain!important;object-position:center bottom!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:0 18px 28px rgba(0,0,0,.22)!important;pointer-events:none!important;
+}
+.real-dualsense-dock .controller-hit-areas{position:absolute!important;inset:0!important;pointer-events:none!important}
+.real-dualsense-dock .controller-hit{
+ position:absolute!important;display:block!important;width:48px!important;height:48px!important;
+ min-width:48px!important;padding:0!important;margin:0!important;border:0!important;
+ border-radius:50%!important;background:transparent!important;box-shadow:none!important;
+ cursor:pointer!important;pointer-events:auto!important;z-index:4!important;
+}
+.real-dualsense-dock .controller-hit:hover{background:rgba(68,177,255,.13)!important;box-shadow:0 0 0 2px rgba(112,200,255,.48),0 0 18px rgba(57,160,255,.35)!important}
+.real-dualsense-dock .controller-hit.is-active{background:rgba(100,190,255,.12)!important;box-shadow:0 0 0 2px rgba(175,224,255,.65),0 0 14px rgba(72,166,255,.4)!important}
+.real-dualsense-dock .hit-home{left:18%;top:39%}
+.real-dualsense-dock .hit-works{left:13%;top:46%}
+.real-dualsense-dock .hit-ai{left:18%;top:53%}
+.real-dualsense-dock .hit-journey{left:23%;top:46%}
+.real-dualsense-dock .hit-approach{right:18%;top:39%}
+.real-dualsense-dock .hit-profile{right:13%;top:46%}
+.real-dualsense-dock .hit-contact{right:18%;top:53%}
+.real-dualsense-dock .hit-resume{right:23%;top:46%}
+.real-dualsense-dock .controller-social{
+ position:absolute!important;left:45%!important;top:56%!important;display:flex!important;
+ gap:6px!important;z-index:5!important
+}
+.real-dualsense-dock .controller-social a{
+ display:grid!important;place-items:center!important;width:24px!important;height:20px!important;
+ border-radius:6px!important;color:#e9f6ff!important;background:rgba(8,18,30,.88)!important;
+ border:1px solid rgba(130,190,245,.55)!important;text-decoration:none!important;font:700 8px system-ui!important
+}
+.real-dualsense-dock .controller-credit{
+ position:absolute!important;left:0!important;right:0!important;bottom:-1px!important;
+ text-align:center!important;color:rgba(195,214,235,.58)!important;font:7px/1.2 system-ui!important
+}
+@media(max-width:700px){
+ nav.real-dualsense-dock{width:min(360px,94vw)!important;height:260px!important;bottom:0!important}
+ .real-dualsense-dock .controller-hit{width:38px!important;height:38px!important;min-width:38px!important}
+ .real-dualsense-dock .controller-social{top:56%!important}
+}
+@media(max-width:420px){
+ nav.real-dualsense-dock{width:min(320px,96vw)!important;height:230px!important}
+ .real-dualsense-dock .controller-hit{width:32px!important;height:32px!important;min-width:32px!important}
+}
