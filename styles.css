@@ -1239,3 +1239,9 @@ nav.real-dualsense-dock{
  nav.real-dualsense-dock{width:min(320px,96vw)!important;height:230px!important}
  .real-dualsense-dock .controller-hit{width:32px!important;height:32px!important;min-width:32px!important}
 }
+
+/* User-supplied transparent controller asset: keep the real product silhouette crisp */
+.real-dualsense-dock .dualsense-photo{
+ object-fit:contain!important;object-position:center bottom!important;
+ filter:drop-shadow(0 14px 24px rgba(0,0,0,.72)) drop-shadow(0 0 12px rgba(62,151,255,.24))!important;
+}
