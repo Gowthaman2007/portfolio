@@ -122,7 +122,15 @@
     }));
   }));
 
-  // A clearly labelled live-style demo feed: cycles through platform problem-solving examples.
+  const orbitToggle = document.querySelector(".arsenal-orbit-toggle");
+  const orbitPerson = document.querySelector(".arsenal-person");
+  orbitToggle?.addEventListener("click", () => {
+    const paused = orbitPerson.classList.toggle("orbit-paused");
+    orbitToggle.setAttribute("aria-pressed", String(paused));
+    orbitToggle.setAttribute("aria-label", paused ? "Resume technology orbit" : "Pause technology orbit");
+    orbitToggle.textContent = paused ? "▶" : "Ⅱ";
+  });
+\n  // A clearly labelled live-style demo feed: cycles through platform problem-solving examples.
   const liveExamples = [
     ["Python","Logic and automation workflows","⌘"],
     ["React","Interactive UI components","◈"],
