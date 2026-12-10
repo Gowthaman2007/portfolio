@@ -1,5 +1,5 @@
 (() => {
-  const buttons = [...document.querySelectorAll(".dock-button[data-action]")];
+  const buttons = [...document.querySelectorAll(".dock-button[data-action], .controller-key[data-action]")];
   const validPages = new Set(["home","works","skills","profile","resume","journey","approach","contact"]);
 
   function showPage(name) {
