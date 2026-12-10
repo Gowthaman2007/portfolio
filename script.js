@@ -122,5 +122,38 @@
     }));
   }));
 
+  // A clearly labelled live-style demo feed: cycles through platform problem-solving examples.
+  const liveExamples = [
+    ["Python","Logic and automation workflows","⌘"],
+    ["React","Interactive UI components","◈"],
+    ["Node.js","API routes and server workflows","⬡"],
+    ["MongoDB","Data modelling and query workflows","▤"],
+    ["GitHub","Version control and collaboration","⌁"],
+    ["Postman","API request testing","↗"],
+    ["Vercel","Deployment and build checks","▲"],
+    ["JavaScript","Application logic and interactions","JS"],
+    ["MySQL","Relational data and queries","▦"],
+    ["HTML / CSS","Responsive interface structure","◇"]
+  ];
+  const liveList = document.getElementById("arsenal-live-list");
+  const liveCaption = document.getElementById("arsenal-live-caption");
+  let liveOffset = 0;
+  function renderLiveExamples() {
+    if (!liveList) return;
+    const batch = Array.from({length:4},(_,i)=>liveExamples[(liveOffset+i)%liveExamples.length]);
+    liveList.replaceChildren(...batch.map(([platform,detail,symbol],i)=>{
+      const row=document.createElement("article"); row.className="arsenal-live-row"; row.style.animationDelay=(i*.07)+"s";
+      const icon=document.createElement("span"); icon.className="arsenal-live-icon"; icon.textContent=symbol;
+      const copy=document.createElement("div"); const name=document.createElement("b"); name.textContent=platform;
+      const description=document.createElement("small"); description.textContent=detail; copy.append(name,description);
+      const status=document.createElement("strong"); status.textContent="PROBLEM SOLVED";
+      row.append(icon,copy,status); return row;
+    }));
+    if (liveCaption) liveCaption.textContent = "Showcase " + (liveOffset+1) + "–" + (liveOffset+4) + " of " + liveExamples.length + " platforms";
+    liveOffset=(liveOffset+1)%liveExamples.length;
+  }
+  renderLiveExamples();
+  if (liveList && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.setInterval(renderLiveExamples,4200);
+
   showPage("home");
 })();
