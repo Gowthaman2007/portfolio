@@ -138,7 +138,9 @@
   // Theme-matched custom cursor and trailing particles on desktop pointers.
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const cursor = document.createElement("div");
+    const cursor = document.createElement("img");
+    cursor.src = "/assets/neon-cursor.gif";
+    cursor.alt = "";
     cursor.className = "theme-cursor";
     cursor.setAttribute("aria-hidden", "true");
     let particlesIndex=0;

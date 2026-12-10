@@ -1804,8 +1804,8 @@ body{overflow:hidden!important}
  html,body{cursor:none}
  a,button,[role="button"],input,textarea,select{cursor:none}
  .theme-cursor,.theme-cursor-trail{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;transform:translate3d(-100px,-100px,0);will-change:transform}
- .theme-cursor{width:25px;height:34px;clip-path:polygon(0 0,0 100%,31% 73%,51% 100%,67% 92%,48% 64%,91% 64%);background:linear-gradient(135deg,#63eaff 0%,#168bff 42%,#080d18 43%,#080d18 56%,#ff304f 57%,#ff7180 100%);filter:drop-shadow(0 0 5px #22bfff) drop-shadow(0 0 10px #ff304f);transition:filter .18s,transform .08s}
- .theme-cursor.is-hover{filter:drop-shadow(0 0 8px #43d9ff) drop-shadow(0 0 15px #ff304f) brightness(1.3)}
+ .theme-cursor{display:block;width:40px;height:40px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 5px #22bfff) drop-shadow(0 0 10px #ff304f);transition:filter .18s}
+ .theme-cursor.is-hover{filter:drop-shadow(0 0 9px #43d9ff) drop-shadow(0 0 18px #ff304f) brightness(1.25)}
  .theme-cursor-trail{width:8px;height:8px;border-radius:50%;opacity:.76;mix-blend-mode:screen}
  .theme-cursor-trail.trail-blue{background:radial-gradient(circle,#e8fcff 0%,#31dfff 34%,#087cff 68%,transparent 100%);box-shadow:0 0 12px #22bfff}
  .theme-cursor-trail.trail-red{background:radial-gradient(circle,#fff0f2 0%,#ff526d 36%,#c20c35 70%,transparent 100%);box-shadow:0 0 12px #ff304f}
@@ -2342,23 +2342,7 @@ body{overflow:hidden!important}
 
 
 
-/* Full-body walking figure: real portrait crop + animated hoodie, arms and legs. */
-.journey-walker{position:absolute;z-index:4;left:-88px;top:0;width:92px;height:164px;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 12px rgba(65,151,255,.32))}
-.walker-figure{position:relative;width:100%;height:100%;transform-origin:50% 90%;animation:walker-bob .48s ease-in-out infinite alternate}
-.walker-head{position:absolute;z-index:4;left:31px;top:0;width:34px;height:39px;overflow:hidden;border-radius:48% 48% 42% 42%;background:#d5a17f;box-shadow:0 0 9px #398eff66}
-.walker-head img{position:absolute;width:112px;height:150px;max-width:none;left:-39px;top:-2px;object-fit:cover;object-position:50% 4%}
-.walker-torso{position:absolute;z-index:3;left:22px;top:35px;width:53px;height:67px;border-radius:18px 18px 11px 11px;background:linear-gradient(100deg,#080d18 0%,#202a3c 48%,#080d18 100%);border:1px solid #34445e;box-shadow:inset 0 0 12px #5279a533}
-.walker-torso:before{content:"";position:absolute;left:13px;top:0;width:25px;height:17px;border:3px solid #26354a;border-bottom:0;border-radius:0 0 14px 14px}
-.walker-arm{position:absolute;z-index:2;top:43px;width:15px;height:55px;border-radius:10px;background:linear-gradient(90deg,#080d18,#26334a,#090e18);transform-origin:50% 8px}
-.walker-arm i{position:absolute;bottom:-7px;left:2px;width:11px;height:13px;border-radius:45%;background:#b98266}
-.walker-arm-front{left:66px;animation:walker-arm-swing .48s ease-in-out infinite alternate}
-.walker-arm-back{left:19px;animation:walker-arm-swing .48s ease-in-out infinite alternate-reverse}
-.walker-leg{position:absolute;z-index:1;top:94px;left:34px;width:17px;height:56px;border-radius:7px 7px 9px 9px;background:linear-gradient(90deg,#090e19,#202b3d,#080d17);transform-origin:50% 7px}
-.walker-leg-front{animation:walker-leg-swing .48s ease-in-out infinite alternate}
-.walker-leg-back{animation:walker-leg-swing .48s ease-in-out infinite alternate-reverse}
-.walker-shoe{position:absolute;bottom:-4px;left:-4px;width:27px;height:10px;border-radius:7px 10px 5px 5px;background:linear-gradient(#f5f8ff 0 65%,#4d9fff 66%);box-shadow:0 2px 5px #0008}
-@keyframes walker-bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-@keyframes walker-arm-swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
-@keyframes walker-leg-swing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
-@media(max-width:760px){.journey-walker{left:-69px;width:76px;height:138px}.walker-head{transform:scale(.88);transform-origin:top left}.walker-torso{transform:scale(.88);transform-origin:top left}.walker-arm,.walker-leg{transform-origin:top center}}
-@media(prefers-reduced-motion:reduce){.walker-figure,.walker-arm,.walker-leg{animation:none!important}}
+/* Full-body animated portrait walking alongside the Journey timeline */
+.journey-walker{position:absolute;z-index:4;left:-77px;top:0;width:70px;height:132px;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 12px rgba(65,151,255,.4))}
+.journey-walker img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+@media(max-width:760px){.journey-walker{left:-62px;width:58px;height:108px}}
