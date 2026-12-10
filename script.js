@@ -122,14 +122,50 @@
     }));
   }));
 
-  const orbitToggle = document.querySelector(".arsenal-orbit-toggle");
-  const orbitPerson = document.querySelector(".arsenal-person");
-  orbitToggle?.addEventListener("click", () => {
-    const paused = orbitPerson.classList.toggle("orbit-paused");
-    orbitToggle.setAttribute("aria-pressed", String(paused));
-    orbitToggle.setAttribute("aria-label", paused ? "Resume technology orbit" : "Pause technology orbit");
-    orbitToggle.textContent = paused ? "▶" : "Ⅱ";
+  // Delegated orbit control works after navigation and on touch/keyboard too.
+  document.addEventListener("click", (event) => {
+    const toggle = event.target.closest(".arsenal-orbit-toggle");
+    if (!toggle) return;
+    const person = toggle.closest(".arsenal-person");
+    if (!person) return;
+    const paused = person.classList.toggle("orbit-paused");
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.setAttribute("aria-label", paused ? "Resume technology orbit" : "Pause technology orbit");
+    toggle.setAttribute("title", paused ? "Resume technology orbit" : "Pause technology orbit");
+    toggle.textContent = paused ? "▶" : "Ⅱ";
   });
+
+  // Theme-matched custom cursor and trailing particles on desktop pointers.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cursor = document.createElement("div");
+    cursor.className = "theme-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    const particles = Array.from({length:9}, () => {
+      const el=document.createElement("i");
+      el.className="theme-cursor-trail";
+      el.setAttribute("aria-hidden","true");
+      document.body.appendChild(el);
+      return el;
+    });
+    document.body.appendChild(cursor);
+    let x=-100,y=-100,raf=0;
+    const points=particles.map(()=>({x:-100,y:-100}));
+    function animateCursor(){
+      cursor.style.transform="translate3d("+(x-8)+"px,"+(y-8)+"px,0)";
+      let tx=x,ty=y;
+      particles.forEach((el,i)=>{
+        const p=points[i]; p.x+=(tx-p.x)*.32; p.y+=(ty-p.y)*.32;
+        el.style.transform="translate3d("+(p.x-3.5)+"px,"+(p.y-3.5)+"px,0) scale("+(1-i*.075)+")";
+        tx=p.x; ty=p.y;
+      });
+      raf=requestAnimationFrame(animateCursor);
+    }
+    document.addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(animateCursor)},{passive:true});
+    document.addEventListener("pointerover",e=>cursor.classList.toggle("is-hover",!!e.target.closest("a,button,[role='button'],input,textarea,select")),{passive:true});
+    document.addEventListener("pointerout",e=>{if(!e.relatedTarget){cursor.style.opacity="0";particles.forEach(p=>p.style.opacity="0")}},{passive:true});
+    document.addEventListener("pointerover",()=>{cursor.style.opacity="1";particles.forEach(p=>p.style.opacity=".7")},{passive:true});
+  }
 
   // A clearly labelled live-style demo feed: cycles through platform problem-solving examples.
   const liveExamples = [
