@@ -1024,3 +1024,59 @@ body{overflow:hidden}
 .ps5-dock .dock-button.is-active{color:#06101d!important;background:#b9e5ff!important;border:1px solid #e6f5ff!important;box-shadow:0 0 16px rgba(108,194,255,.55)!important}
 @media(max-width:700px){.home-stage .portrait-wrap{top:22%!important;width:min(76vw,430px)!important;height:75%!important}.home-stage .dock.ps5-dock{height:68px!important;padding:6px 8px!important;gap:4px!important;border-radius:19px!important}.dock-console-photo{width:42px;height:52px;flex-basis:42px}.ps5-dock .dock-button{width:29px!important;height:29px!important;flex-basis:29px!important}.ps5-dock .dock-button svg{width:13px;height:13px}}
 @media(max-width:420px){.home-stage .dock.ps5-dock{width:96vw!important;gap:3px!important;padding:5px!important}.dock-console-photo{width:35px;height:46px;flex-basis:35px}.ps5-dock .dock-button{width:26px!important;height:26px!important;flex-basis:26px!important}}
+
+
+/* Real DualSense controller used as the navigation surface */
+.home-stage .controller-dock{
+  position:absolute!important;left:50%!important;right:auto!important;bottom:1.2%!important;
+  transform:translateX(-50%)!important;
+  width:min(560px,94vw)!important;height:300px!important;
+  display:block!important;padding:0!important;gap:0!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.controller-dock .dualsense-shell{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  opacity:1!important;filter:drop-shadow(0 14px 18px rgba(0,0,0,.72)) drop-shadow(0 0 16px rgba(42,140,255,.22))!important;
+  pointer-events:none!important;
+}
+.controller-dpad,.controller-face{position:absolute;inset:0;pointer-events:none}
+.controller-key{
+  position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;padding:0!important;
+  border-radius:50%!important;border:1px solid rgba(129,198,255,.65)!important;
+  background:radial-gradient(circle at 35% 25%,rgba(47,111,170,.98),rgba(4,18,36,.98) 72%)!important;
+  color:#e9f7ff!important;font:700 15px/1 system-ui,sans-serif!important;
+  box-shadow:0 0 0 2px rgba(2,8,16,.45),0 0 13px rgba(38,145,255,.35),inset 0 1px rgba(255,255,255,.3)!important;
+  cursor:pointer!important;pointer-events:auto!important;transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+.controller-key:hover{transform:scale(1.14)!important;box-shadow:0 0 0 2px rgba(2,8,16,.45),0 0 20px rgba(75,180,255,.8)!important}
+.controller-key.is-active{background:radial-gradient(circle at 35% 25%,#d9f4ff,#58b9ff 80%)!important;color:#07182a!important;border-color:#f0fbff!important}
+.key-home{left:19.2%;top:38%}.key-works{left:25%;top:48%}.key-ai{left:19.2%;top:58%}.key-journey{left:13.5%;top:48%}
+.key-approach{right:13.5%;top:48%}.key-profile{right:19.2%;top:38%}.key-contact{right:19.2%;top:58%}.key-resume{right:25%;top:48%}
+.controller-social{
+  position:absolute;left:43%;top:39%;display:flex;gap:8px;pointer-events:auto;
+}
+.controller-social a{
+  display:grid;place-items:center;width:28px;height:22px;border-radius:7px;
+  color:#d9edff;background:rgba(5,19,35,.78);border:1px solid rgba(130,190,245,.4);
+  text-decoration:none;font:700 9px system-ui;box-shadow:0 0 9px rgba(38,145,255,.18)
+}
+.controller-social a:hover{background:#1e5d92}
+.controller-credit{
+  position:absolute;left:0;right:0;bottom:-3px;text-align:center;
+  color:rgba(196,216,236,.58);font:8px/1.2 system-ui;letter-spacing:.06em;
+}
+@media(max-width:700px){
+ .home-stage .controller-dock{width:min(420px,98vw)!important;height:230px!important;bottom:0!important}
+ .controller-key{width:28px!important;height:28px!important;min-width:28px!important;font-size:12px!important}
+ .controller-social{top:39%;gap:4px}
+ .controller-social a{width:23px;height:19px;font-size:8px}
+ .controller-credit{font-size:6px}
+}
+@media(max-width:420px){
+ .home-stage .controller-dock{width:100vw!important;height:210px!important}
+ .controller-key{width:25px!important;height:25px!important;min-width:25px!important}
+}
