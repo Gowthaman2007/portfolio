@@ -1494,3 +1494,149 @@ body{overflow:hidden!important}
  .works-page .project-card{padding:14px!important;border-radius:20px!important}
  .works-page .project-card .work-art{height:190px!important}
 }
+
+
+/* APPROVED PROJECTS DESIGN — fixed central portrait, curved card gallery, vertical page scroll */
+.works-page.page-view{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  background:#050609!important;color:#f7f7fb!important;
+  overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
+}
+.works-page.is-current{opacity:1!important;visibility:visible!important;z-index:3!important;transform:none!important}
+.works-page .works-inner{
+  position:relative!important;isolation:isolate;max-width:1600px!important;
+  min-height:100%!important;margin:0 auto!important;
+  padding:28px clamp(22px,5vw,76px) 130px!important;
+}
+.works-page .works-topline{position:relative;z-index:8;color:#f5f7fb!important}
+.works-page .works-topline a{color:#f5f7fb!important}
+.works-page .works-topline p{color:#c4cad5!important}
+.works-page .works-hero{
+  position:relative!important;z-index:4!important;
+  width:min(48%,650px)!important;max-width:650px!important;
+  margin:8vh 0 0!important;padding-bottom:0!important;
+  color:#fff!important;font-size:clamp(48px,6.3vw,94px)!important;
+  line-height:.94!important;letter-spacing:-.065em!important;font-weight:750!important;
+  text-wrap:balance!important;
+}
+.works-page .project-orbit-portrait{
+  position:absolute!important;z-index:2!important;pointer-events:none!important;
+  left:50%!important;top:105px!important;right:auto!important;bottom:auto!important;
+  width:clamp(340px,38vw,535px)!important;height:clamp(470px,65vh,690px)!important;
+  margin:0!important;transform:translateX(-50%)!important;
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  opacity:1!important;visibility:visible!important;
+}
+.works-page .project-orbit-portrait img{
+  display:block!important;position:relative!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  filter:drop-shadow(0 0 2px #fff0c8) drop-shadow(0 0 12px rgba(255,85,85,.85)) drop-shadow(0 18px 40px rgba(0,0,0,.9))!important;
+  animation:projectPortraitFloat 5s ease-in-out infinite alternate!important;
+}
+.works-page .project-orbit-portrait .orbit-ring{
+  display:block!important;position:absolute!important;left:50%!important;top:48%!important;
+  width:95%!important;aspect-ratio:1!important;height:auto!important;
+  border:1px solid rgba(255,70,80,.2)!important;border-radius:50%!important;
+  transform:translate(-50%,-50%)!important;animation:none!important;
+}
+.works-page .project-orbit-portrait .orbit-ring-b{width:78%!important;border-color:rgba(255,190,150,.14)!important}
+.works-page .project-orbit-portrait .orbit-caption{display:none!important}
+.works-page .project-grid{
+  position:relative!important;z-index:5!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:30px!important;
+  width:100%!important;margin:clamp(170px,23vh,250px) auto 0!important;
+  padding:0 0 5vh!important;overflow:visible!important;
+}
+.works-page .project-card,
+.works-page .project-card:nth-child(even),
+.works-page .project-card:nth-child(3n+1),
+.works-page .project-card:nth-child(3n+2),
+.works-page .project-card:nth-child(3n){
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  width:100%!important;max-width:none!important;min-width:0!important;min-height:390px!important;
+  margin:0!important;padding:16px!important;overflow:hidden!important;
+  border:1px solid rgba(255,95,105,.38)!important;border-radius:24px!important;
+  color:#f8f8fb!important;
+  background:linear-gradient(150deg,rgba(34,26,33,.96),rgba(9,11,17,.98))!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08),0 0 22px rgba(255,45,60,.08)!important;
+  transform:none!important;grid-column:auto!important;
+  animation:arcCardEnter .8s cubic-bezier(.2,.8,.2,1) both!important;
+  transition:border-color .3s ease,box-shadow .35s ease,translate .35s ease!important;
+}
+.works-page .project-card:nth-child(1){transform:rotate(-6deg) translateY(38px)!important}
+.works-page .project-card:nth-child(2){transform:rotate(-2deg) translateY(8px)!important}
+.works-page .project-card:nth-child(3){transform:rotate(5deg) translateY(38px)!important}
+.works-page .project-card:nth-child(4){transform:rotate(-5deg) translateY(22px)!important}
+.works-page .project-card:nth-child(5){transform:rotate(1deg) translateY(0)!important}
+.works-page .project-card:nth-child(6){transform:rotate(6deg) translateY(24px)!important}
+.works-page .project-card:hover{
+  z-index:7!important;translate:0 -9px!important;
+  border-color:rgba(255,100,110,.85)!important;
+  box-shadow:0 28px 62px rgba(0,0,0,.55),0 0 32px rgba(255,45,60,.2)!important;
+}
+.works-page .project-card .work-art{
+  position:relative!important;flex:none!important;
+  height:clamp(170px,22vh,245px)!important;min-height:170px!important;
+  border-radius:17px!important;overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+}
+.works-page .project-card .work-caption{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin-top:18px!important;color:#fff!important;font-size:clamp(14px,1.15vw,17px)!important;
+}
+.works-page .project-card .work-caption span:last-child{color:#fff!important;font-weight:650!important}
+.works-page .project-card .project-description{
+  color:rgba(235,239,247,.8)!important;font-size:14px!important;line-height:1.55!important;
+}
+.works-page .project-card .project-tags span{
+  background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.1)!important;color:#e8edf6!important;
+}
+.works-page .project-card .project-actions{margin-top:auto!important;padding-top:16px!important}
+.works-page .project-card .project-action{
+  border-color:rgba(255,255,255,.22)!important;color:#f5f7fb!important;background:rgba(255,255,255,.05)!important;
+}
+.works-page .project-card .project-action-primary{
+  border-color:rgba(255,65,80,.7)!important;background:rgba(255,55,70,.15)!important;
+}
+.works-page .works-contact{
+  position:relative!important;z-index:4!important;margin-top:100px!important;
+  border-color:rgba(255,255,255,.16)!important;color:#fff!important;
+}
+.works-page .works-contact h3{color:#fff!important}
+.works-page .contact-footer,.works-page .contact-footer a{color:#bfc5d0!important}
+@keyframes projectPortraitFloat{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@keyframes arcCardEnter{from{opacity:0;filter:blur(8px);translate:0 42px}to{opacity:1;filter:blur(0);translate:0 0}}
+@media(max-width:900px){
+ .works-page .works-hero{width:55%!important;font-size:clamp(46px,7vw,70px)!important}
+ .works-page .project-orbit-portrait{width:43vw!important;height:58vh!important;top:130px!important}
+ .works-page .project-grid{gap:22px!important;margin-top:190px!important}
+ .works-page .project-card{min-height:360px!important}
+ .works-page .project-card .work-art{height:180px!important}
+}
+@media(max-width:640px){
+ .works-page.page-view{height:100%!important;overflow-y:auto!important}
+ .works-page .works-inner{padding:22px 18px 110px!important}
+ .works-page .works-topline p{max-width:48%!important}
+ .works-page .works-hero{width:100%!important;margin:7vh 0 0!important;font-size:clamp(43px,12vw,62px)!important}
+ .works-page .project-orbit-portrait{
+   position:relative!important;left:auto!important;top:auto!important;
+   width:min(88vw,370px)!important;height:430px!important;
+   margin:-8px auto 0!important;transform:none!important;
+ }
+ .works-page .project-grid{
+   display:flex!important;flex-direction:column!important;gap:24px!important;
+   margin:8px auto 0!important;width:100%!important;
+ }
+ .works-page .project-card,
+ .works-page .project-card:nth-child(n){
+   width:100%!important;min-height:0!important;margin:0!important;
+   transform:none!important;padding:14px!important;border-radius:20px!important;
+ }
+ .works-page .project-card .work-art{height:195px!important;min-height:195px!important}
+ .works-page .works-contact{margin-top:55px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .works-page .project-orbit-portrait img,.works-page .project-card{animation:none!important}
+}
