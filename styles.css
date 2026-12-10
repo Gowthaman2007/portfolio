@@ -840,9 +840,9 @@ body{overflow:hidden}
 .reveal-on-scroll,.story-step,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}
 @media(max-width:760px){
  .top-copy{top:3%;left:5%;right:5%}.intro-note{font-size:7px;max-width:55%;text-align:right}
- .portrait-wrap{top:18%;width:82vw;height:75%;max-width:480px}
+ .portrait-wrap{top:33%;width:80vw;height:67%;max-width:480px}
  .split-intro{grid-template-columns:1fr 1fr}
- .split-panel-left{padding:22% 2% 24% 4%}.split-panel-right{padding:22% 4% 24% 2%}
+ .split-panel{align-items:flex-start}.split-panel-left{padding:15% 2% 0 4%}.split-panel-right{padding:15% 4% 0 2%}
  .liquid-copy{padding:10px 8px;border-radius:15px}
  .liquid-kicker{font-size:6px;margin-bottom:9px}
  .liquid-copy strong{font-size:clamp(23px,6.2vw,42px)}
