@@ -1289,3 +1289,19 @@ nav.dock .dock-social{font-size:11px!important}
 @keyframes projectRise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){.works-page .project-card .work-art{min-height:190px}.works-page .project-card{border-radius:21px}.works-page .project-card .project-description{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.works-page .project-card{animation:none;transition:none}.works-page .project-card:hover{transform:none}}
+
+
+/* Vertical project-card stack: one full-width feature at a time */
+.works-page .project-grid{display:flex!important;flex-direction:column!important;gap:0!important;align-items:stretch!important;padding:0 0 12vh!important;overflow:visible!important;isolation:isolate!important}
+.works-page .project-card{position:sticky!important;top:clamp(82px,11vh,112px)!important;width:100%!important;max-width:1040px!important;margin:0 auto 17vh!important;min-height:clamp(490px,68vh,650px)!important;padding:clamp(18px,3vw,34px)!important;border-radius:30px!important;transform-origin:center top!important;z-index:calc(10 + var(--stack-index,1))!important;color:#edf6ff!important;background:linear-gradient(145deg,rgba(18,34,55,.97),rgba(4,12,24,.985))!important;box-shadow:0 28px 85px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08)!important;animation:projectCardEnter .8s cubic-bezier(.2,.75,.2,1) both!important}
+.works-page .project-card:nth-child(1){margin-top:1vh!important}
+.works-page .project-card .work-art{min-height:clamp(210px,34vh,310px)!important}
+.works-page .project-card .work-caption,.works-page .project-card .work-caption span:last-child{color:#f0f7ff!important}
+.works-page .project-card .project-description{color:rgba(222,235,250,.78)!important;max-width:850px;font-size:clamp(14px,1.2vw,16px)!important}
+.works-page .project-card .project-actions{margin-top:auto}
+.works-page .project-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,rgba(105,180,255,.08),transparent 38%,rgba(255,255,255,.025));opacity:.65;transition:opacity .4s ease}
+.works-page .project-card:hover::after{opacity:1}
+@keyframes projectCardEnter{from{opacity:0;filter:blur(8px);transform:translateY(65px) scale(.96)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+@supports (animation-timeline:view()){.works-page .project-card{animation:projectCardEnter .8s cubic-bezier(.2,.75,.2,1) both,projectStackScroll linear both!important;animation-timeline:view(),view()!important;animation-range:entry 0% entry 75%,exit 0% exit 85%!important}@keyframes projectStackScroll{from{transform:scale(1);filter:brightness(1);opacity:1}to{transform:scale(.94);filter:brightness(.58);opacity:.78}}}
+@media(max-width:700px){.works-page .project-card{top:70px!important;margin-bottom:12vh!important;min-height:520px!important;padding:16px!important;border-radius:23px!important}.works-page .project-card .work-art{min-height:190px!important}}
+@media(prefers-reduced-motion:reduce){.works-page .project-card{position:relative!important;top:auto!important;animation:none!important;transform:none!important;filter:none!important;opacity:1!important;margin-bottom:22px!important}}
