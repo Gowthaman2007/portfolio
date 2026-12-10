@@ -255,5 +255,42 @@
     aboutCards.forEach(card=>{prepareWordReveal(card);card.classList.add("about-card-typing");});
   }
 
+  // Journey timeline: reveal milestones as the visitor scrolls, with a moving
+  // progress rail and a gentle marker pulse. Reduced-motion users get static content.
+  const journeyPage = document.querySelector(".journey-page");
+  const journeySteps = journeyPage ? [...journeyPage.querySelectorAll(".story-step")] : [];
+  if (journeyPage && journeySteps.length) {
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const journeyObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("journey-in-view");
+            journeyObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -7% 0px" });
+      journeySteps.forEach((step, index) => {
+        step.style.setProperty("--journey-delay", (index * 85) + "ms");
+        journeyObserver.observe(step);
+      });
+      const photo = journeyPage.querySelector(".journey-photo");
+      if (photo) {
+        const photoObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("journey-in-view");
+              photoObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        photoObserver.observe(photo);
+      }
+    } else {
+      journeySteps.forEach(step => step.classList.add("journey-in-view"));
+      journeyPage.querySelector(".journey-photo")?.classList.add("journey-in-view");
+    }
+  }
+
+
   showPage("home");
 })();
