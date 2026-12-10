@@ -42,21 +42,8 @@
    });
   });
  }
- const revealTargets=document.querySelectorAll(".work-card,.skill-card,.works-contact,.info-columns,.resume-grid,.info-bottom,.approach-grid article");
- const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if("IntersectionObserver"in window&&!reduce){
-  const obs=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-revealed");obs.unobserve(entry.target);}}),{threshold:.1,rootMargin:"0px 0px -30px 0px"});
-  revealTargets.forEach(el=>{el.classList.add("reveal-on-scroll");obs.observe(el);});
- }else revealTargets.forEach(el=>el.classList.add("is-revealed"));
- function revealTimeline(){
-  const steps=[...document.querySelectorAll(".story-step")];
-  if(reduce){steps.forEach(s=>s.classList.add("is-visible"));return;}
-  if(!("IntersectionObserver"in window)){steps.forEach(s=>s.classList.add("is-visible"));return;}
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{root:document.querySelector(".journey-page"),threshold:.15});
-  steps.forEach(s=>observer.observe(s));
- }
- revealTimeline();
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal?.open)showPage("home");});
+ // Scroll-triggered reveal and scroll-linked portrait effects are intentionally disabled.
+showPage("home");});
    const homeScroll=document.querySelector(".home-stage");
   if(homeScroll){
     const revealEls=homeScroll.querySelectorAll(".scroll-panel-top,.about-layout,.about-stats,.scroll-panel h2,.scroll-project,.skill-cloud span,.contact-pill,.do-cards article,.home-timeline article,.desk-scene");
