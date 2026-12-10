@@ -6,6 +6,7 @@
     if (!validPages.has(name)) return;
     const target = document.querySelector('[data-page="' + name + '"]');
     if (!target) return;
+    document.body.classList.toggle("show-project-orbit", name === "works");
     document.querySelectorAll(".page-view").forEach(page => {
       page.classList.toggle("is-current", page === target);
       page.classList.remove("is-leaving");
