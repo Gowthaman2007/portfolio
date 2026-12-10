@@ -974,3 +974,40 @@ body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .split-panel:before,.liquid-copy strong{animation:none!important}
 }
+
+
+/* Transparent black-hoodie portrait: no image canvas or checkerboard */
+.home-stage .portrait-wrap{
+  position:absolute!important;
+  z-index:4!important;
+  left:50%!important;
+  top:5%!important;
+  bottom:0!important;
+  width:min(45vw,590px)!important;
+  height:94%!important;
+  transform:translateX(-50%)!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+  background:transparent!important;
+}
+.home-stage .portrait-halo{
+  width:82%!important;height:62%!important;bottom:4%!important;
+  background:radial-gradient(ellipse,rgba(25,105,255,.2),rgba(0,0,0,0) 72%)!important;
+}
+.home-stage .portrait{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 0 3px rgba(218,174,83,.9)) drop-shadow(0 0 18px rgba(218,174,83,.32))!important;
+}
+@media(max-width:700px){
+ .home-stage .portrait-wrap{top:25%!important;width:min(78vw,460px)!important;height:72%!important}
+}
