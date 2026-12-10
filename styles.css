@@ -2335,3 +2335,14 @@ body{overflow:hidden!important}
 @keyframes journey-rail-glow{0%,100%{opacity:.65;filter:drop-shadow(0 0 2px rgba(124,174,255,.25))}50%{opacity:1;filter:drop-shadow(0 0 8px rgba(124,174,255,.65))}}
 @media(max-width:700px){.journey-page .story-timeline:before{left:22px}.journey-page .story-step{transform:translate3d(0,24px,0) scale(.99)}}
 @media(prefers-reduced-motion:reduce){.journey-page .story-step,.journey-page .story-side,.journey-page .journey-photo,.journey-page .journey-photo img{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.journey-page .story-timeline:before{animation:none!important}}
+
+
+/* A walking companion travels down the Journey timeline as the page scrolls. */
+.journey-page .story-timeline{padding-left:2px}
+.journey-walker{position:absolute;z-index:3;left:-78px;top:0;width:82px;height:118px;pointer-events:none;transform:translate3d(0,0,0);will-change:transform}
+.journey-walker img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 12px rgba(83,164,255,.42));transform-origin:50% 90%;animation:journey-walk-cycle .42s ease-in-out infinite alternate}
+.journey-walker:after{content:"";position:absolute;left:24%;right:24%;bottom:0;height:5px;border-radius:50%;background:rgba(74,157,255,.55);filter:blur(7px);animation:journey-walk-shadow .42s ease-in-out infinite alternate}
+@keyframes journey-walk-cycle{from{transform:translateY(0) rotate(-2deg) scaleX(.99)}to{transform:translateY(-5px) rotate(2deg) scaleX(1.01)}}
+@keyframes journey-walk-shadow{from{opacity:.45;transform:scaleX(.85)}to{opacity:.9;transform:scaleX(1.08)}}
+@media(max-width:760px){.journey-walker{left:-63px;width:66px;height:96px}.journey-page .story-timeline:before{left:22px}}
+@media(prefers-reduced-motion:reduce){.journey-walker img,.journey-walker:after{animation:none!important}}
