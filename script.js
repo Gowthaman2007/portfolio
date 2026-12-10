@@ -121,5 +121,6 @@
       row.append(img,label,state); return row;
     }));
   }));
-\n  showPage("home");
+
+  showPage("home");
 })();
