@@ -200,5 +200,60 @@
   renderLiveExamples();
   if (liveList && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.setInterval(renderLiveExamples,4200);
 
+
+  // About-page stacked cards: preserve a small visible edge of the previous card
+  // and reveal each incoming card's copy word by word.
+  const aboutCards = Array.from(document.querySelectorAll(
+    ".about-page .about-portrait-card,.about-page .about-intro-card,.about-page .about-education-card,.about-page .about-info-card,.about-page .about-do-card,.about-page .about-beyond-card"
+  ));
+  aboutCards.forEach((card,index) => {
+    card.style.setProperty("--stack-index", index);
+    card.style.setProperty("--stack-top", (76 + index * 13) + "px");
+  });
+  function prepareWordReveal(card) {
+    if (card.dataset.wordsPrepared) return;
+    card.dataset.wordsPrepared = "true";
+    const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue.trim() || node.parentElement.closest("script,style,button,a,.about-label,.about-card-icon,.about-timeline-dot")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes=[];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      const fragment=document.createDocumentFragment();
+      const parts=node.nodeValue.split(/(\\s+)/);
+      let wordIndex=0;
+      parts.forEach(part=>{
+        if(!part) return;
+        if(/^\\s+$/.test(part)){fragment.append(document.createTextNode(part));return;}
+        const word=document.createElement("span");
+        word.className="about-word";
+        word.textContent=part;
+        word.style.setProperty("--word-delay",(wordIndex++*38)+"ms");
+        fragment.append(word);
+      });
+      node.parentNode.replaceChild(fragment,node);
+    });
+  }
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const aboutWordObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const card=entry.target;
+          prepareWordReveal(card);
+          card.classList.remove("about-card-typing");
+          void card.offsetWidth;
+          card.classList.add("about-card-typing");
+          aboutWordObserver.unobserve(card);
+        }
+      });
+    },{threshold:.24});
+    aboutCards.forEach(card=>aboutWordObserver.observe(card));
+  } else {
+    aboutCards.forEach(card=>{prepareWordReveal(card);card.classList.add("about-card-typing");});
+  }
+
   showPage("home");
 })();
