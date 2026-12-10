@@ -1770,7 +1770,7 @@ body{overflow:hidden!important}
 /* Slow orbital tech constellation + animated problem-solving showcase */
 .arsenal-person{overflow:visible}
 .arsenal-orbit{position:absolute;z-index:3;inset:0;pointer-events:none;border-radius:50%;animation:arsenalOrbitSpin 42s linear infinite}
-.arsenal-orbit-logo{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border:1px solid #6bdcffaa;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#142c50f2,#080f25f5);box-shadow:0 0 17px #00dfff42,inset 0 1px 0 #fff3;transform:rotate(var(--angle)) translateX(clamp(132px,14vw,164px)) rotate(calc(-1 * var(--angle)))}
+.arsenal-orbit-logo{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border:1px solid #6bdcffaa;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#142c50f2,#080f25f5);box-shadow:0 0 17px #00dfff42,inset 0 1px 0 #fff3;transform:rotate(var(--angle)) translateX(clamp(132px,14vw,164px)) rotate(calc(0deg - var(--angle)))}
 .arsenal-orbit-logo img{width:27px;height:27px;object-fit:contain;animation:arsenalOrbitCounter 42s linear infinite}
 @keyframes arsenalOrbitSpin{to{transform:rotate(360deg)}}
 @keyframes arsenalOrbitCounter{to{transform:rotate(-360deg)}}
@@ -1791,6 +1791,10 @@ body{overflow:hidden!important}
 .arsenal-live-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#8098bd;font-size:8px}
 .arsenal-live-dots{display:flex;gap:4px}.arsenal-live-dots i{width:4px;height:4px;opacity:.35}.arsenal-live-dots i:first-child{opacity:1}
 @keyframes liveBlink{50%{opacity:.35;box-shadow:0 0 2px #42f6b5}}
-@media(max-width:1050px){.arsenal-orbit-logo{transform:rotate(var(--angle)) translateX(145px) rotate(calc(-1 * var(--angle)))}}
-@media(max-width:650px){.arsenal-person{overflow:visible}.arsenal-orbit-logo{width:35px;height:35px;margin:-17px;transform:rotate(var(--angle)) translateX(135px) rotate(calc(-1 * var(--angle)))}.arsenal-orbit-logo img{width:22px;height:22px}.arsenal-live-panel{min-height:unset}.arsenal-live-row{grid-template-columns:28px minmax(0,1fr) auto;gap:8px}.arsenal-live-row strong{font-size:6px;padding:5px 6px}}
+@media(max-width:1050px){.arsenal-orbit-logo{transform:rotate(var(--angle)) translateX(145px) rotate(calc(0deg - var(--angle)))}}
+@media(max-width:650px){.arsenal-person{overflow:visible}.arsenal-orbit-logo{width:35px;height:35px;margin:-17px;transform:rotate(var(--angle)) translateX(135px) rotate(calc(0deg - var(--angle)))}.arsenal-orbit-logo img{width:22px;height:22px}.arsenal-live-panel{min-height:unset}.arsenal-live-row{grid-template-columns:28px minmax(0,1fr) auto;gap:8px}.arsenal-live-row strong{font-size:6px;padding:5px 6px}}
 @media(prefers-reduced-motion:reduce){.arsenal-orbit,.arsenal-orbit-logo img,.arsenal-live-indicator i{animation:none!important}}
+
+.arsenal-orbit-toggle{position:absolute;z-index:6;right:4px;top:6px;width:30px;height:30px;border-radius:50%;border:1px solid #6bdcff88;background:#07172be8;color:#bfeeff;font-size:12px;cursor:pointer;box-shadow:0 0 12px #00cfff33}
+.arsenal-person.orbit-paused .arsenal-orbit,.arsenal-person.orbit-paused .arsenal-orbit-logo img{animation-play-state:paused}
+@media(max-width:650px){.arsenal-orbit-toggle{right:10px;top:10px}}
