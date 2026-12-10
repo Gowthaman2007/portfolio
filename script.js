@@ -141,9 +141,10 @@
     const cursor = document.createElement("div");
     cursor.className = "theme-cursor";
     cursor.setAttribute("aria-hidden", "true");
-    const particles = Array.from({length:9}, () => {
+    let particlesIndex=0;
+    const particles = Array.from({length:12}, () => {
       const el=document.createElement("i");
-      el.className="theme-cursor-trail";
+      el.className="theme-cursor-trail "+(particlesIndex++%2===0?"trail-blue":"trail-red");
       el.setAttribute("aria-hidden","true");
       document.body.appendChild(el);
       return el;
@@ -152,7 +153,7 @@
     let x=-100,y=-100,raf=0;
     const points=particles.map(()=>({x:-100,y:-100}));
     function animateCursor(){
-      cursor.style.transform="translate3d("+(x-8)+"px,"+(y-8)+"px,0)";
+      cursor.style.transform="translate3d("+(x-3)+"px,"+(y-2)+"px,0)";
       let tx=x,ty=y;
       particles.forEach((el,i)=>{
         const p=points[i]; p.x+=(tx-p.x)*.32; p.y+=(ty-p.y)*.32;
