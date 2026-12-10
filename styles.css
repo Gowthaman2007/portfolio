@@ -858,3 +858,26 @@ body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .split-panel-left,.split-panel-right,.portrait,.split-panel:before{animation:none!important}
 }
+
+
+/* Final hero portrait positioning fix: override legacy bottom offsets */
+.home-stage .portrait-wrap{
+  position:absolute!important;left:50%!important;top:7%!important;bottom:0!important;
+  width:min(48vw,660px)!important;height:93%!important;max-width:none!important;
+  z-index:12!important;display:flex!important;align-items:flex-end!important;
+  justify-content:center!important;overflow:visible!important;opacity:1!important;
+  visibility:visible!important;transform:translateX(-50%)!important;
+}
+.home-stage .portrait{
+  position:relative!important;display:block!important;left:auto!important;bottom:0!important;
+  width:100%!important;height:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;margin:0!important;
+  opacity:1!important;visibility:visible!important;transform:none!important;
+  filter:drop-shadow(0 24px 48px rgba(0,0,0,.42))!important;
+}
+.home-stage .split-intro{z-index:3!important}
+.home-stage .top-copy{z-index:14!important}
+.home-stage .floating-arrow{z-index:15!important}
+@media(max-width:760px){
+ .home-stage .portrait-wrap{top:25%!important;width:min(82vw,500px)!important;height:74%!important}
+}
