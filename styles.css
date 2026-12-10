@@ -1371,3 +1371,68 @@ nav.dock .dock-social{font-size:11px!important}
  .works-page .project-orbit-portrait img,.works-page .orbit-ring{animation:none!important}
  .works-page .project-card{animation:none!important}
 }
+
+
+/* CONFIRMED DESIGN: fixed large portrait, project cards arranged as an arc */
+.works-page.is-current{transform:none!important}
+.works-page .project-orbit-portrait{
+ position:fixed!important;z-index:6!important;pointer-events:none;
+ left:50%!important;top:54%!important;
+ width:clamp(330px,34vw,490px)!important;height:min(82vh,820px)!important;
+ transform:translate(-50%,-50%)!important;
+ display:flex;align-items:flex-end;justify-content:center;
+ opacity:0;visibility:hidden;
+ transition:opacity .55s ease,visibility .55s ease;
+}
+body.show-project-orbit .works-page .project-orbit-portrait{opacity:1;visibility:visible}
+.works-page .project-orbit-portrait img{
+ width:100%;height:100%;object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 0 2px #ffe7b0) drop-shadow(0 0 10px rgba(255,198,95,.9)) drop-shadow(0 18px 42px rgba(0,0,0,.72));
+ animation:orbitCharacterFloat 5s ease-in-out infinite alternate
+}
+.works-page .orbit-ring{position:absolute;left:50%;top:48%;border:1px solid rgba(105,180,255,.28);border-radius:50%;transform:translate(-50%,-50%);aspect-ratio:1}
+.works-page .orbit-ring-a{width:116%;animation:orbitSpin 26s linear infinite}
+.works-page .orbit-ring-b{width:96%;border-color:rgba(255,205,125,.32);animation:orbitSpin 19s linear infinite reverse}
+.works-page .orbit-caption{bottom:1%;font-size:10px;letter-spacing:.22em}
+.works-page .project-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(300px,32vw) minmax(0,1fr)!important;
+ grid-auto-flow:row!important;column-gap:0!important;row-gap:12vh!important;
+ align-items:center!important;padding:4vh 0 18vh!important;overflow:visible!important
+}
+.works-page .project-card{
+ position:relative!important;top:auto!important;grid-column:1!important;
+ width:100%!important;max-width:none!important;min-height:470px!important;
+ margin:0!important;padding:clamp(16px,2vw,26px)!important;
+ transform:none!important;z-index:4!important;
+ border:1px solid rgba(130,190,255,.24)!important;
+ background:linear-gradient(145deg,rgba(15,31,52,.97),rgba(4,12,25,.98))!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 28px rgba(36,125,225,.13)!important;
+ animation:orbitCardIn .8s cubic-bezier(.2,.8,.2,1) both!important
+}
+.works-page .project-card:nth-child(even){grid-column:3!important;margin-top:7vh!important}
+.works-page .project-card:nth-child(3n+1){margin-top:0!important}
+.works-page .project-card:nth-child(3n+2){margin-top:8vh!important}
+.works-page .project-card:nth-child(3n){margin-top:3vh!important}
+.works-page .project-card .work-art{min-height:clamp(180px,23vh,250px)!important}
+.works-page .project-card .work-caption,.works-page .project-card .work-caption span:last-child{color:#f2f7ff!important}
+.works-page .project-card .project-description{color:rgba(225,237,250,.82)!important}
+.works-page .project-card:hover{border-color:rgba(125,190,255,.65)!important;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 34px rgba(50,145,255,.2)!important}
+@keyframes orbitCharacterFloat{from{transform:translateY(0)}to{transform:translateY(-13px)}}
+@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes orbitCardIn{from{opacity:0;filter:blur(7px);translate:0 45px}to{opacity:1;filter:blur(0);translate:0 0}}
+@media(max-width:900px){
+ .works-page .project-orbit-portrait{width:clamp(270px,39vw,370px)!important;height:65vh!important;opacity:.94}
+ .works-page .project-grid{grid-template-columns:minmax(0,1fr) minmax(220px,28vw) minmax(0,1fr)!important;row-gap:9vh!important}
+ .works-page .project-card{min-height:430px!important}
+}
+@media(max-width:640px){
+ .works-page .project-orbit-portrait{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:min(88vw,360px)!important;height:420px!important;margin:0 auto 26px!important;opacity:1!important;visibility:visible!important}
+ .works-page .project-grid{display:flex!important;flex-direction:column!important;gap:24px!important}
+ .works-page .project-card{width:100%!important;min-height:0!important;margin:0!important}
+ .works-page .project-card .work-art{min-height:190px!important}
+ .works-page .orbit-caption{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .works-page .project-orbit-portrait img,.works-page .orbit-ring,.works-page .project-card{animation:none!important}
+}
