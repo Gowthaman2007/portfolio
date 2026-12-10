@@ -77,5 +77,21 @@
     });
   }
 
+  // Reveal each stacked project card as it enters the viewport.
+  const projectCards = document.querySelectorAll(".works-page .project-card");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const projectObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("project-visible");
+          projectObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    projectCards.forEach(card => projectObserver.observe(card));
+  } else {
+    projectCards.forEach(card => card.classList.add("project-visible"));
+  }
+
   showPage("home");
 })();
