@@ -2102,3 +2102,56 @@ body{overflow:hidden!important}
 @media(max-width:1050px){.about-hero-grid{grid-template-columns:minmax(210px,.75fr) 1.25fr}.about-education-card{grid-column:1/-1}.about-lower-grid{grid-template-columns:1fr 1fr}.about-beyond-card{grid-column:1/-1}}
 @media(max-width:680px){.about-shell{padding:38px 18px 110px}.about-heading{display:block}.about-heading-note{margin-top:15px;font-size:12px}.about-hero-grid,.about-lower-grid{grid-template-columns:1fr}.about-portrait-card{min-height:340px;max-height:420px}.about-intro-card{padding:25px 21px}.about-intro-card h3{font-size:38px}.about-education-card,.about-beyond-card{grid-column:auto}.about-footer{align-items:flex-start;flex-direction:column;font-size:8px}.about-info-card,.about-do-card,.about-beyond-card{padding:20px}.about-page{padding-bottom:75px}}
 @media(prefers-reduced-motion:reduce){.about-reveal,.about-page.is-current .about-heading,.about-portrait-card img{transition:none!important;animation:none!important;opacity:1;transform:none;filter:none}}
+
+
+/* About page: scroll-driven stacked card sequence */
+.about-page .about-hero-grid,.about-page .about-lower-grid{display:contents!important}
+.about-page .about-shell{padding-bottom:150px}
+.about-page .about-heading{margin-bottom:clamp(30px,5vh,56px)}
+.about-page .about-portrait-card,
+.about-page .about-intro-card,
+.about-page .about-education-card,
+.about-page .about-info-card,
+.about-page .about-do-card,
+.about-page .about-beyond-card{
+  position:sticky!important;top:clamp(72px,10vh,104px);
+  width:min(100%,980px);margin:0 auto 46px;
+  transform-origin:50% 12%;will-change:transform,opacity;
+  transition:transform .65s cubic-bezier(.2,.75,.25,1),box-shadow .65s,border-color .4s;
+}
+.about-page .about-portrait-card{min-height:clamp(340px,54vh,470px);padding-left:22%;padding-right:22%;background:radial-gradient(ellipse at 50% 75%,rgba(31,125,220,.2),transparent 52%),linear-gradient(145deg,#142d49,#091729)}
+.about-page .about-portrait-card img{max-height:clamp(320px,49vh,430px);width:auto;max-width:100%}
+.about-page .about-intro-card{min-height:350px}
+.about-page .about-education-card{min-height:265px}
+.about-page .about-info-card,.about-page .about-do-card,.about-page .about-beyond-card{min-height:220px}
+.about-page .about-portrait-card{z-index:2}
+.about-page .about-intro-card{z-index:3}
+.about-page .about-education-card{z-index:4}
+.about-page .about-info-card{z-index:5}
+.about-page .about-do-card{z-index:6}
+.about-page .about-beyond-card{z-index:7}
+.about-page .about-portrait-card:hover,.about-page .about-intro-card:hover,.about-page .about-education-card:hover,.about-page .about-info-card:hover,.about-page .about-do-card:hover,.about-page .about-beyond-card:hover{border-color:rgba(93,177,255,.55);box-shadow:0 28px 75px rgba(0,0,0,.38),0 0 35px rgba(40,137,231,.12)}
+.about-page .about-reveal{opacity:1;transform:translateY(0) scale(.985)}
+.about-page.is-current .about-reveal{animation:aboutStackEnter .75s cubic-bezier(.2,.75,.25,1) both}
+.about-page.is-current .about-intro-card{animation-delay:.08s}
+.about-page.is-current .about-education-card{animation-delay:.14s}
+.about-page.is-current .about-info-card{animation-delay:.2s}
+.about-page.is-current .about-do-card{animation-delay:.26s}
+.about-page.is-current .about-beyond-card{animation-delay:.32s}
+@keyframes aboutStackEnter{from{opacity:.25;transform:translateY(48px) scale(.96);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(.985);filter:blur(0)}}
+@supports(animation-timeline:view()){
+ .about-page .about-portrait-card,.about-page .about-intro-card,.about-page .about-education-card,.about-page .about-info-card,.about-page .about-do-card,.about-page .about-beyond-card{
+  animation:aboutScrollReveal linear both;animation-timeline:view();animation-range:entry 0% entry 48%;
+ }
+ @keyframes aboutScrollReveal{from{opacity:.45;transform:translateY(55px) scale(.94);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(.985);filter:blur(0)}}
+}
+@media(max-width:680px){
+ .about-page .about-portrait-card,.about-page .about-intro-card,.about-page .about-education-card,.about-page .about-info-card,.about-page .about-do-card,.about-page .about-beyond-card{top:66px;margin-bottom:30px;width:100%}
+ .about-page .about-portrait-card{min-height:340px;padding-left:14%;padding-right:14%}
+ .about-page .about-portrait-card img{max-height:330px}
+ .about-page .about-intro-card{min-height:0}
+ .about-page .about-education-card,.about-page .about-info-card,.about-page .about-do-card,.about-page .about-beyond-card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .about-page .about-portrait-card,.about-page .about-intro-card,.about-page .about-education-card,.about-page .about-info-card,.about-page .about-do-card,.about-page .about-beyond-card{position:relative!important;top:auto;animation:none!important;transition:none!important;transform:none!important;filter:none!important}
+}
