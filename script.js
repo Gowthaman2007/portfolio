@@ -130,7 +130,8 @@
     orbitToggle.setAttribute("aria-label", paused ? "Resume technology orbit" : "Pause technology orbit");
     orbitToggle.textContent = paused ? "▶" : "Ⅱ";
   });
-\n  // A clearly labelled live-style demo feed: cycles through platform problem-solving examples.
+
+  // A clearly labelled live-style demo feed: cycles through platform problem-solving examples.
   const liveExamples = [
     ["Python","Logic and automation workflows","⌘"],
     ["React","Interactive UI components","◈"],
